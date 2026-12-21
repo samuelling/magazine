@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAGAzine</title>
-<meta name="claude:search" content="MAGAzine is a satirical parody zine site in a photocopied riso style, with a big misregistered masthead and a pinboard of taped clippings with gold seals. Each clipping opens a small satirical toy: a flag-stacking pickup truck, a grievance generator, a trucker-hat maker, an ever-rising commemorative coin, a do-your-own-research search box, a persecution meter and a boat parade with air horns. Political satire and parody magazine.">
+<meta name="claude:search" content="MAGAzine is a satirical parody zine site in a photocopied riso style, with a big misregistered masthead and a pinboard of taped clippings with gold seals. Each clipping opens a small satirical toy: a flag-stacking pickup truck, a grievance generator, a trucker-hat maker, an ever-rising commemorative coin, a do-your-own-research search box, a persecution meter, a boat parade with air horns, and Gild-er, a browser extension that turns every website gold. Political satire and parody magazine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Courier+Prime:wght@400;700&family=Spline+Sans:wght@400;500;600&display=swap">
@@ -93,13 +93,13 @@ a{color:var(--red)}a:focus-visible,button:focus-visible,input:focus-visible{outl
 .clip p{margin:0;font-size:.96rem}
 .clip .art{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--paper)}
 .clip .go{margin-top:auto;padding-top:4px}
-.seal{position:absolute;top:-20px;right:-14px;z-index:4;width:86px;height:86px;transform:rotate(var(--sr,9deg));filter:drop-shadow(0 1px 1.5px rgb(0 0 0/.3))}
+.seal{position:absolute;top:-20px;right:-14px;z-index:4;width:86px;height:112px;transform:rotate(var(--sr,9deg));filter:drop-shadow(0 1px 1.5px rgb(0 0 0/.3))}
 .seal text{font-family:var(--type);font-weight:700;fill:var(--gold-ink)}.seal .name{font-family:var(--display)}
 .art .t{fill:var(--toner)}.art .r{fill:var(--red)}.art .b{fill:var(--blue)}.art .p{fill:var(--sheet)}.art .s{stroke:var(--toner);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <main>
   <section class="wrap" aria-labelledby="issue-h">
-    <div class="sect"><h2 id="issue-h">This issue</h2><p>The Grievance Issue. Seven pieces, all satire, all priced to move.</p></div>
+    <div class="sect"><h2 id="issue-h">This issue</h2><p>The Grievance Issue. Eight pieces, all satire, all priced to move.</p></div>
     <div class="board" id="board"></div>
   </section>
 
@@ -133,8 +133,8 @@ a{color:var(--red)}a:focus-visible,button:focus-visible,input:focus-visible{outl
       </div>
       <div>
         <h3>Get your seal</h3>
-        <p>Every piece carries a gold foil seal guaranteeing it was proudly made in the USA. The small print on the bottom of the seal is also a guarantee.</p>
-        <svg class="seal" style="position:static;transform:rotate(-6deg)" viewBox="-43 -43 86 86" aria-label="Gold seal: Proudly made in USA, assembled abroad"><use href="#sealtpl"/></svg>
+        <p>Every piece carries a gold foil seal guaranteeing it was proudly made in the USA. The smaller words under the seal are also a guarantee.</p>
+        <svg class="seal" style="position:static;transform:rotate(-6deg)" viewBox="-43 -43 86 112" aria-label="Gold seal: Proudly made in USA (manufactured in China)"><use href="#sealtpl"/></svg>
       </div>
     </div>
   </section>
@@ -212,6 +212,25 @@ input[type=text]{font:16px var(--body);padding:10px 12px;border:1.5px solid var(
     <div class="row"><button class="btn primary" id="bt-add" type="button">Launch a boat (horn)</button><button class="btn" id="bt-reset" type="button">Calm waters</button></div>
     <p class="read" id="bt-read" aria-live="polite">0 boats · dock status: dry</p>
   </div>
+
+  <div class="pane" data-p="gild">
+    <p class="small">Step 1 · Try it on this page</p>
+    <div class="row" id="gd-lv" role="group" aria-label="How much gold">
+      <button class="btn" type="button" data-g="0" aria-pressed="true">Off</button>
+      <button class="btn" type="button" data-g="1" aria-pressed="false">Gold-plated</button>
+      <button class="btn" type="button" data-g="2" aria-pressed="false">Solid gold</button>
+      <button class="btn" type="button" data-g="3" aria-pressed="false">Gaudy</button>
+    </div>
+    <p class="small">Step 2 · Get it for every website</p>
+    <div class="row"><a class="btn primary" href="https://linglab.org/magazine/gilder.zip">Download gilder.zip ↗</a><a class="btn" href="https://github.com/samuelling/magazine/tree/main/gilder">Source ↗</a></div>
+    <p class="small">Step 3 · Install it (unzip first)</p>
+    <ol class="steps">
+      <li><b>Chrome:</b> open chrome://extensions, turn on Developer mode, then Load unpacked and pick the gilder folder.</li>
+      <li><b>Safari on a Mac:</b> Settings › Advanced › Show features for web developers. Then Settings › Developer › Allow unsigned extensions. Then Develop › Add Temporary Extension… and pick the gilder folder.</li>
+      <li><b>Safari, for keeps (and iPhone):</b> run make-safari-app.sh in the folder on a Mac with Xcode, then Run the Gild-er app once and switch it on in Safari's Extensions settings.</li>
+    </ol>
+    <p class="small">The toolbar coin picks the level for every site. Default: Solid gold.</p>
+  </div>
 </dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -220,8 +239,11 @@ input[type=text]{font:16px var(--body);padding:10px 12px;border:1.5px solid var(
       <circle r="41" fill="url(#seal-gold)"/><circle r="41" fill="none" stroke="var(--gold-lo)" stroke-width="2" stroke-dasharray="2 3"/>
       <circle r="27" fill="none" stroke="var(--gold-lo)" stroke-width="1"/>
       <text font-size="8.5" letter-spacing="1"><textPath href="#seal-top" startOffset="50%" text-anchor="middle">PROUDLY MADE IN</textPath></text>
-      <text font-size="6.2" letter-spacing=".5"><textPath href="#seal-bot" startOffset="50%" text-anchor="middle">*ASSEMBLED ABROAD</textPath></text>
+      <text font-size="7.5" letter-spacing="2"><textPath href="#seal-bot" startOffset="50%" text-anchor="middle">★ ★ ★ ★ ★</textPath></text>
       <text class="name" y="7" font-size="17" text-anchor="middle">USA</text>
+      <rect x="-40" y="45" width="80" height="22" rx="2" fill="var(--sheet)" opacity=".92"/>
+      <text y="54" font-size="9" text-anchor="middle" fill="var(--toner)" style="fill:var(--toner)">(manufactured</text>
+      <text y="64" font-size="9" text-anchor="middle" fill="var(--toner)" style="fill:var(--toner)">in China)</text>
     </g>
   </defs>
 </svg>
@@ -259,6 +281,7 @@ const ART = {
   coin: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true">${[46,30,18,10,5].map((r,i)=>`<circle cx="150" cy="60" r="${r}" fill="none" stroke="var(--${i%2?"red":"toner"})" stroke-width="${i?3:5}"/>`).join("")}<text x="210" y="40" font-family="Courier Prime,monospace" font-weight="700" font-size="16" class="r">$↑</text></svg>`,
   research: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><rect class="t" x="60" y="18" width="180" height="84" rx="8"/><path class="r" d="M138 44l28 16-28 16z"/><rect class="r" x="60" y="96" width="140" height="6"/><text x="150" y="116" text-anchor="middle" font-family="Courier Prime,monospace" font-size="10" class="t">47:12 · recorded in a parked car</text></svg>`,
   meter: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><path class="s" d="M70 100a80 80 0 0 1 160 0"/><path d="M70 100a80 80 0 0 1 40-69" stroke="var(--blue)" stroke-width="10" fill="none"/><path d="M190 31a80 80 0 0 1 40 69" stroke="var(--red)" stroke-width="10" fill="none"/><path class="t" d="M147 100l4-80 4 80z" transform="rotate(48 151 100)"/><circle class="t" cx="151" cy="100" r="8"/></svg>`,
+  gild: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#94671A"/><stop offset=".5" stop-color="#F8E39A"/><stop offset="1" stop-color="#B8862A"/></linearGradient></defs><rect x="50" y="14" width="200" height="92" rx="6" fill="url(#gg)" stroke="var(--toner)" stroke-width="3"/><rect x="50" y="14" width="200" height="18" rx="6" class="t"/><circle cx="64" cy="23" r="4" class="r"/><circle cx="78" cy="23" r="4" fill="#E2B64A"/><rect x="70" y="44" width="110" height="10" fill="#7A5512"/><rect x="70" y="62" width="160" height="6" fill="#94671A"/><rect x="70" y="74" width="140" height="6" fill="#94671A"/><rect x="70" y="86" width="90" height="6" fill="#94671A"/><path d="M226 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff8d0"/><text x="236" y="98" text-anchor="end" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#3F2A06">24K</text></svg>`,
   boats: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><rect class="b" x="0" y="80" width="300" height="40" opacity=".25"/>${[40,120,200].map((x,i)=>`<path class="t" d="M${x} 80h64l-10 14h-48z"/><rect class="t" x="${x+30}" y="${46-i*4}" width="2.5" height="${34+i*4}"/><rect class="${i%2?"b":"r"}" x="${x+32.5}" y="${46-i*4}" width="20" height="12"/>`).join("")}<path class="s" d="M10 104q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/></svg>`
 };
 
@@ -269,13 +292,14 @@ const WORKS = [
   { id: "coin", kind: "Merch", price: "$99 and climbing", title: "The Coin Commemorating the Coin", blurb: "A limited-edition gold coin commemorating the release of a limited-edition gold coin, which shows a smaller coin. The price goes up while you look at it. That is how you know it's an investment.", go: "Invest" },
   { id: "research", kind: "Tool", price: "Free", title: "Do Your Own Research", blurb: "A search engine for independent thinkers. Ask it anything and it finds the one source you need: a 47-minute video recorded in a parked car. Research complete.", go: "Research" },
   { id: "meter", kind: "Quiz", price: "Free", title: "Persecution Meter", blurb: "Six questions to measure how under siege you are today. A store said Happy Holidays? Your phone updated itself overnight? Find out where you land.", go: "Measure" },
-  { id: "boats", kind: "Sound", price: "Free (fuel extra)", title: "Boat Parade", blurb: "Launch boats onto a quiet lake, each with a flag and an air horn. The horns stack into a chord. The wakes stack into a flood. The dock does not survive.", go: "Launch" }
+  { id: "boats", kind: "Sound", price: "Free (fuel extra)", title: "Boat Parade", blurb: "Launch boats onto a quiet lake, each with a flag and an air horn. The horns stack into a chord. The wakes stack into a flood. The dock does not survive.", go: "Launch" },
+  { id: "gild", kind: "Extension", price: "Free (no gold)", title: "Gild-er", blurb: "A browser extension for Chrome and Safari that gilds every website you visit. Your bank, your email, your recipes: 24 karats, every pixel. Three settings, from Gold-plated up to Gaudy, which adds sheen and sparkles.", go: "Gild something" }
 ];
 
-const tilts = [-1.2, .9, -.6, 1.3, -1, .5, -1.4];
+const tilts = [-1.2, .9, -.6, 1.3, -1, .5, -1.4, .8];
 $("board").innerHTML = WORKS.map((w, i) => `
   <article class="clip" style="--tilt:${tilts[i]}deg;--tape:${i % 2 ? 4 : -3}deg">
-    <svg class="seal" style="--sr:${8 + (i * 7) % 14}deg" viewBox="-43 -43 86 86" aria-label="Gold seal: Proudly made in USA, assembled abroad"><use href="#sealtpl"/></svg>
+    <svg class="seal" style="--sr:${8 + (i * 7) % 14}deg" viewBox="-43 -43 86 112" aria-label="Gold seal: Proudly made in USA (manufactured in China)"><use href="#sealtpl"/></svg>
     <div class="meta"><span class="kind">${w.kind}</span><span class="price">${w.price}</span></div>
     <h3>${w.title}</h3>
     ${ART[w.id]}
@@ -429,6 +453,120 @@ $("bt-add").addEventListener("click", () => {
 });
 $("bt-reset").addEventListener("click", () => { boats = []; drawLake(); });
 drawLake();
+
+/* Gild-er demo: the same gilding the extension does, applied to this page */
+{
+  const F = ["", "sepia(.7) saturate(1.7) hue-rotate(-8deg)", "sepia(1) saturate(3.2) hue-rotate(-10deg) contrast(1.08) brightness(1.03)", "sepia(1) saturate(4.2) hue-rotate(-12deg) contrast(1.15) brightness(1.06)"];
+  const fx = document.createElement("div"); fx.id = "gilder-fx"; fx.setAttribute("aria-hidden", "true"); document.body.appendChild(fx);
+  const st = document.createElement("style");
+  st.textContent = `#gilder-fx .k{position:fixed;right:14px;bottom:14px;z-index:2147483647;pointer-events:none;font:700 13px/1 Georgia,serif;letter-spacing:.08em;padding:8px 10px;border-radius:999px;background:radial-gradient(circle at 35% 30%,#fff4b8,#d8a83a 55%,#7a5512);color:#3f2a06;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  #gilder-fx .sh{position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);background-size:300% 100%;mix-blend-mode:overlay;animation:gsh 4s linear infinite}
+  #gilder-fx .st{position:fixed;z-index:2147483646;pointer-events:none;background:#fff8d0;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:gtw 2.4s ease-in-out infinite;opacity:0}
+  @keyframes gsh{from{background-position:150% 0}to{background-position:-50% 0}}
+  @keyframes gtw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+  @media (prefers-reduced-motion:reduce){#gilder-fx .st{opacity:.8}}`;
+  document.head.appendChild(st);
+  const gild = (l) => {
+    document.documentElement.style.filter = F[l];
+    fx.textContent = "";
+    if (l >= 2) { const k = document.createElement("div"); k.className = "k"; k.textContent = "24K"; fx.appendChild(k); }
+    if (l >= 3) {
+      const sh = document.createElement("div"); sh.className = "sh"; fx.appendChild(sh);
+      for (let i = 0; i < 16; i++) {
+        const s = document.createElement("div"); s.className = "st"; const z = 8 + Math.random() * 14;
+        Object.assign(s.style, { left: Math.random() * 96 + "vw", top: Math.random() * 94 + "vh", width: z + "px", height: z + "px", animationDelay: (Math.random() * 2.4).toFixed(2) + "s" });
+        fx.appendChild(s);
+      }
+    }
+    document.querySelectorAll("#gd-lv [data-g]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.g === l)));
+  };
+  $("gd-lv").addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (b) gild(+b.dataset.g); });
+}
+}
+</script>
+<style>
+/* The cursor is a flag. Clicks fire fireworks; moving it rolls coal. */
+html,body,a,button,summary,label,[role=button]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='2.5' height='28' fill='%2318181B'/%3E%3Cg%3E%3Crect x='4.5' y='3' width='24' height='16' fill='%23F8F8F5' stroke='%2318181B' stroke-width='1'/%3E%3Crect x='4.5' y='3' width='24' height='2.3' fill='%23C8102E'/%3E%3Crect x='4.5' y='7.6' width='24' height='2.3' fill='%23C8102E'/%3E%3Crect x='4.5' y='12.2' width='24' height='2.3' fill='%23C8102E'/%3E%3Crect x='4.5' y='16.8' width='24' height='2.2' fill='%23C8102E'/%3E%3Crect x='4.5' y='3' width='10' height='8.5' fill='%231F3F99'/%3E%3C/g%3E%3C/svg%3E") 3 2,pointer}
+input[type=text]{cursor:text}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+</style>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+  const cv = document.getElementById("fx"), cx = cv.getContext("2d");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, dpr = 1, parts = [], running = false, lastX = null, lastY = 0, moved = 0;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const ro = new ResizeObserver(size); ro.observe(document.documentElement); size();
+  const dark = () => { const m = getComputedStyle(document.body).backgroundColor.match(/\d+/g); return m && (+m[0] + +m[1] + +m[2]) < 200; };
+  const COLS = ["#C8102E", "#F8F8F5", "#1F4FD6", "#E2B64A"];
+  const go = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+
+  /* Fireworks: a rocket climbs from the flag, then bursts in red, white, blue and gold */
+  const rocket = (x, y) => {
+    parts.push({ t: "rk", x, y, vx: (Math.random() - .5) * 1.2, vy: -(7 + Math.random() * 3), life: 26 + Math.random() * 12, c: COLS[Math.floor(Math.random() * 4)] });
+    go();
+  };
+  const burst = (x, y) => {
+    const n = calm ? 18 : 46, c2 = COLS[Math.floor(Math.random() * 4)];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2, s = 2 + Math.random() * 3.2;
+      parts.push({ t: "sp", x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 50 + Math.random() * 25, max: 75, c: i % 2 ? c2 : COLS[(i >> 1) % 4] });
+    }
+  };
+
+  /* Rolling coal: black exhaust puffs behind the flag, and the odd lump of coal that drops and rolls away */
+  const soot = (x, y, dx) => {
+    parts.push({ t: "sm", x: x - 2, y: y + 26, vx: -dx * .08 + (Math.random() - .5) * .6, vy: -.4 - Math.random() * .5, r: 4 + Math.random() * 4, life: 70, max: 70 });
+    if (Math.random() < .12) parts.push({ t: "co", x: x + 2, y: y + 28, vx: (Math.random() - .5) * 3 - dx * .05, vy: -1 - Math.random() * 2, r: 4 + Math.random() * 4, rot: 0, life: 260, max: 260, pts: Array.from({ length: 7 }, () => .7 + Math.random() * .3) });
+    go();
+  };
+
+  addEventListener("pointerdown", (e) => { rocket(e.clientX + 4, e.clientY); for (let i = 0; i < 6; i++) soot(e.clientX, e.clientY, (Math.random() - .5) * 20); });
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch" || calm) return;
+    if (lastX === null) { lastX = e.clientX; lastY = e.clientY; return; }
+    const dx = e.clientX - lastX, d = Math.hypot(dx, e.clientY - lastY);
+    moved += d; lastX = e.clientX; lastY = e.clientY;
+    while (moved > 14) { moved -= 14; soot(e.clientX, e.clientY, dx); }
+  });
+
+  function tick() {
+    cx.clearRect(0, 0, W, H);
+    const dk = dark(), next = [];
+    for (const p of parts) {
+      p.life--;
+      if (p.t === "rk") {
+        p.x += p.vx; p.y += p.vy; p.vy += .12;
+        cx.fillStyle = p.c; cx.fillRect(p.x - 1.5, p.y - 4, 3, 8);
+        if (p.life % 2 === 0) next.push({ t: "sp", x: p.x, y: p.y + 4, vx: (Math.random() - .5) * .6, vy: 1, life: 14, max: 14, c: "#E2B64A" });
+        if (p.life <= 0) burst(p.x, p.y); else next.push(p);
+        continue;
+      }
+      if (p.life <= 0) continue;
+      const a = p.life / p.max;
+      if (p.t === "sp") {
+        p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy = p.vy * .97 + .06;
+        cx.globalAlpha = a; cx.fillStyle = p.c;
+        cx.beginPath(); cx.arc(p.x, p.y, 2.2, 0, 7); cx.fill();
+      } else if (p.t === "sm") {
+        p.x += p.vx; p.y += p.vy; p.r += .45;
+        cx.globalAlpha = a * (dk ? .55 : .42); cx.fillStyle = dk ? "#5a5a5a" : "#1b1b1b";
+        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
+      } else if (p.t === "co") {
+        p.vy += .35; p.x += p.vx; p.y += p.vy; p.rot += p.vx / p.r;
+        if (p.y > H - p.r) { p.y = H - p.r; p.vy *= -.35; p.vx = p.vx * .985 + (p.vx === 0 ? (Math.random() < .5 ? -1 : 1) * 1.5 : 0); if (Math.abs(p.vx) < .6) p.vx = Math.sign(p.vx || 1) * 1.2; }
+        cx.globalAlpha = Math.min(1, a * 3); cx.fillStyle = dk ? "#2b2b2e" : "#111113";
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.beginPath();
+        p.pts.forEach((k, i) => { const an = i / p.pts.length * Math.PI * 2; cx[i ? "lineTo" : "moveTo"](Math.cos(an) * p.r * k, Math.sin(an) * p.r * k); });
+        cx.closePath(); cx.fill(); cx.restore();
+      }
+      next.push(p);
+    }
+    cx.globalAlpha = 1;
+    parts = next.length > 900 ? next.slice(-900) : next;
+    if (parts.length) requestAnimationFrame(tick); else { running = false; cx.clearRect(0, 0, W, H); }
+  }
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

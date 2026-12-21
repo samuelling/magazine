@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gild-er</title>
+<style>
+body { margin: 0; width: 260px; padding: 14px; font: 14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #3f2a06;
+  background: radial-gradient(circle at 30% 20%, #fff4b8, #e2b64a 55%, #b8862a); }
+h1 { margin: 0; font: 700 26px/1 Georgia, serif; letter-spacing: .02em; text-shadow: 0 1px 0 #fff4b8; }
+.sub { margin: 4px 0 12px; }
+#lv { display: flex; flex-direction: column; gap: 6px; }
+button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; min-height: 44px; padding: 8px 10px; cursor: pointer;
+  font: inherit; color: #3f2a06; background: rgba(255, 248, 208, .55); border: 1.5px solid #7a5512; border-radius: 8px; }
+button b { font-size: 15px; }
+button[aria-pressed="true"] { background: #3f2a06; color: #fff4b8; }
+button:focus-visible { outline: 3px solid #3f2a06; outline-offset: 2px; }
+.fine { margin: 12px 0 0; font-size: 11px; opacity: .8; }
+</style>
+</head>
+<body>
+<h1>Gild-er</h1>
+<p class="sub">Gilds every website. Gold not included.</p>
+<div id="lv" role="group" aria-label="How much gold"></div>
+<p class="fine">A MAGAzine product. Value of gold applied: $0.00.</p>
+<script src="popup.js"></script>
+</body>
+</html>
