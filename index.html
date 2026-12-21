@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAGAzine</title>
-<meta name="claude:search" content="MAGAzine is a satirical parody zine site in a photocopied riso style, with a big misregistered masthead and a pinboard of taped clippings with gold seals. Each clipping opens a small satirical toy: a flag-stacking pickup truck, a grievance generator, a trucker-hat maker, an ever-rising commemorative coin, a do-your-own-research search box, a persecution meter, a boat parade with air horns, a conspiracy message board full of generated threads, and Gild-er, a browser extension that turns every website gold. Political satire and parody magazine.">
+<meta name="claude:search" content="MAGAzine is a satirical parody zine site in a photocopied riso style, with a big misregistered masthead and a pinboard of taped clippings with gold seals. Each clipping opens a small satirical toy: a flag-stacking pickup truck, a grievance generator, a trucker-hat maker, an ever-rising commemorative coin, a do-your-own-research search box, a persecution meter, a boat parade with air horns, a conspiracy message board full of generated threads, a doomsday prepper shopping catalog, and Gild-er, a browser extension that turns every website gold. Political satire and parody magazine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Courier+Prime:wght@400;700&family=Spline+Sans:wght@400;500;600&display=swap">
@@ -99,7 +99,7 @@ a{color:var(--red)}a:focus-visible,button:focus-visible,input:focus-visible{outl
 </style>
 <main>
   <section class="wrap" aria-labelledby="issue-h">
-    <div class="sect"><h2 id="issue-h">This issue</h2><p>The Grievance Issue. Nine pieces, all satire, all priced to move.</p></div>
+    <div class="sect"><h2 id="issue-h">This issue</h2><p>The Grievance Issue. Ten pieces, all satire, all priced to move.</p></div>
     <div class="board" id="board"></div>
   </section>
 
@@ -176,6 +176,11 @@ dialog.wide{width:min(920px,calc(100% - 24px))}
 .post{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px dashed var(--rule)}
 .post p{margin:2px 0}.sig{font:400 .78rem/1.3 var(--type);color:var(--muted);border-top:1px solid var(--rule);padding-top:4px;margin-top:6px}
 .mod{font:700 .82rem/1.3 var(--type);color:var(--blue);padding:8px 0}
+.cat,.inv{list-style:none;margin:0;padding:0;border-top:2px solid var(--toner)}
+.cat li,.inv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.cat b,.inv b{font-weight:600}.cat .tm{grid-column:1}.cat .btn,.inv .row{grid-row:1/span 2;grid-column:2}
+.tag{font:700 .7rem/1 var(--type);color:#fff;background:var(--red);padding:3px 5px;margin-left:6px;vertical-align:2px}
+.inv:empty::before{content:"Your bunker is empty. So is your heart. Add something.";display:block;padding:12px 0;font:400 .9rem/1.4 var(--type);color:var(--muted)}
 .vid{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:start}
 @media(max-width:460px){.vid{grid-template-columns:1fr}}
 </style>
@@ -242,6 +247,21 @@ dialog.wide{width:min(920px,calc(100% - 24px))}
     <p class="small" id="fo-count"></p>
     <ul class="threads" id="fo-list"></ul>
     <div class="row"><button class="btn primary" type="button" id="fo-more">Show another 60 threads</button></div>
+  </div>
+
+  <div class="pane" data-p="prep">
+    <div class="fhead"><b>PREPPER BROWSER</b><span>Days until Civil War 2.0: <span id="pr-days">6</span> (it is always next week)</span></div>
+    <p class="small">Step 1 · Pick your bunker</p>
+    <div class="tabs" id="pr-bunk" role="group" aria-label="Bunker"></div>
+    <p class="small">Step 2 · Browse the aisles</p>
+    <div class="tabs" id="pr-aisle" role="group" aria-label="Aisle"></div>
+    <ul class="cat" id="pr-cat"></ul>
+    <p class="small">Step 3 · Check your readiness</p>
+    <div class="meter"><i id="pr-m"></i></div>
+    <p class="big" id="pr-ready">Readiness: 0%. You are a sitting duck.</p>
+    <ul class="inv" id="pr-inv"></ul>
+    <p class="read" id="pr-total">Spent: $0.00 · Monthly payment: $0.00 for 84 months</p>
+    <p class="small">All products are made up. The shelf-stable lasagna is, regrettably, real somewhere.</p>
   </div>
 
   <div class="pane" data-p="gild">
@@ -314,6 +334,7 @@ const ART = {
   meter: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><path class="s" d="M70 100a80 80 0 0 1 160 0"/><path d="M70 100a80 80 0 0 1 40-69" stroke="var(--blue)" stroke-width="10" fill="none"/><path d="M190 31a80 80 0 0 1 40 69" stroke="var(--red)" stroke-width="10" fill="none"/><path class="t" d="M147 100l4-80 4 80z" transform="rotate(48 151 100)"/><circle class="t" cx="151" cy="100" r="8"/></svg>`,
   gild: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#94671A"/><stop offset=".5" stop-color="#F8E39A"/><stop offset="1" stop-color="#B8862A"/></linearGradient></defs><rect x="50" y="14" width="200" height="92" rx="6" fill="url(#gg)" stroke="var(--toner)" stroke-width="3"/><rect x="50" y="14" width="200" height="18" rx="6" class="t"/><circle cx="64" cy="23" r="4" class="r"/><circle cx="78" cy="23" r="4" fill="#E2B64A"/><rect x="70" y="44" width="110" height="10" fill="#7A5512"/><rect x="70" y="62" width="160" height="6" fill="#94671A"/><rect x="70" y="74" width="140" height="6" fill="#94671A"/><rect x="70" y="86" width="90" height="6" fill="#94671A"/><path d="M226 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff8d0"/><text x="236" y="98" text-anchor="end" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#3F2A06">24K</text></svg>`,
   forum: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><rect x="40" y="10" width="220" height="100" class="p" stroke="var(--toner)" stroke-width="3"/><rect x="40" y="10" width="220" height="16" class="r"/>${[34,54,74,94].map((y,i)=>`<rect x="50" y="${y}" width="12" height="12" class="${i%2?"b":"t"}"/><rect x="70" y="${y+1}" width="${150-i*22}" height="5" class="t"/><rect x="70" y="${y+8}" width="${80+i*14}" height="3" fill="var(--muted)"/><text x="250" y="${y+10}" text-anchor="end" font-family="Courier Prime,monospace" font-weight="700" font-size="10" class="r">${[812,77,1776,3][i]}</text>`).join("")}<text x="250" y="22" text-anchor="end" font-family="Bowlby One SC,Impact" font-size="10" fill="#fff">!!!</text></svg>`,
+  prep: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><path class="t" d="M60 104V50l90-34 90 34v54z"/><rect class="p" x="80" y="58" width="140" height="46"/>${[0,1,2].map(r=>[0,1,2,3,4].map(c=>`<rect x="${86+c*27}" y="${62+r*14}" width="22" height="10" class="${(r+c)%3==0?"r":(r+c)%3==1?"b":"t"}"/>`).join("")).join("")}<rect class="r" x="140" y="26" width="20" height="12"/><text x="150" y="35" text-anchor="middle" font-family="Courier Prime,monospace" font-weight="700" font-size="8" fill="#fff">99%</text></svg>`,
   boats: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><rect class="b" x="0" y="80" width="300" height="40" opacity=".25"/>${[40,120,200].map((x,i)=>`<path class="t" d="M${x} 80h64l-10 14h-48z"/><rect class="t" x="${x+30}" y="${46-i*4}" width="2.5" height="${34+i*4}"/><rect class="${i%2?"b":"r"}" x="${x+32.5}" y="${46-i*4}" width="20" height="12"/>`).join("")}<path class="s" d="M10 104q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/></svg>`
 };
 
@@ -326,10 +347,11 @@ const WORKS = [
   { id: "meter", kind: "Quiz", price: "Free", title: "Persecution Meter", blurb: "Six questions to measure how under siege you are today. A store said Happy Holidays? Your phone updated itself overnight? Find out where you land.", go: "Measure" },
   { id: "boats", kind: "Sound", price: "Free (fuel extra)", title: "Boat Parade", blurb: "Launch boats onto a quiet lake, each with a flag and an air horn. The horns stack into a chord. The wakes stack into a flood. The dock does not survive.", go: "Launch" },
   { id: "forum", kind: "Forum", price: "Free (your peace)", title: "The Patriot Board", blurb: "Hundreds of computer-generated grievances and a few filed by hand. Did Trump win the HOA election? Why is AOC on the thermostat? Every post is angrier than the last, and nobody has slept since 2019.", go: "Enter the board" },
+  { id: "prep", kind: "Tool", price: "Financing available", title: "Prepper Browser", blurb: "An inventory list that gets you ready for Civil War 2.0, which starts next week (it always starts next week). Pick a bunker, browse the aisles, and watch your readiness climb toward 100%, which it never reaches. Buy more.", go: "Stock the bunker" },
   { id: "gild", kind: "Extension", price: "Free (no gold)", title: "Gild-er", blurb: "A browser extension for Chrome and Safari that gilds every website you visit. Your bank, your email, your recipes: 24 karats, every pixel. Three settings, from Gold-plated up to Gaudy, which adds sheen and sparkles.", go: "Gild something" }
 ];
 
-const tilts = [-1.2, .9, -.6, 1.3, -1, .5, -1.4, 1.1, .8];
+const tilts = [-1.2, .9, -.6, 1.3, -1, .5, -1.4, 1.1, -.7, .8];
 $("board").innerHTML = WORKS.map((w, i) => `
   <article class="clip" style="--tilt:${tilts[i]}deg;--tape:${i % 2 ? 4 : -3}deg">
     <svg class="seal" style="--sr:${8 + (i * 7) % 14}deg" viewBox="-43 -43 86 112" aria-label="Gold seal: Proudly made in USA (manufactured in China)"><use href="#sealtpl"/></svg>
@@ -346,7 +368,7 @@ const open = (id) => {
   const w = WORKS.find((x) => x.id === id);
   $("pl-title").textContent = w.title;
   D.querySelectorAll(".pane").forEach((p) => (p.hidden = p.dataset.p !== id));
-  D.classList.toggle("wide", id === "forum");
+  D.classList.toggle("wide", id === "forum" || id === "prep");
   D.showModal();
   if (id === "coin") coinStart();
 };
@@ -622,6 +644,73 @@ drawLake();
   $("fo-more").addEventListener("click", () => { shown = Math.min(shown + 60, threads.length); draw(); });
   draw();
   addEventListener("claude:export", (e) => e.detail?.setRows?.("#fo-list", threads.map((t) => ({ Thread: t.title, Poster: t.name, Replies: t.replies, Based: t.based }))));
+}
+
+/* Prepper Browser: a guided bunker-stocking catalog whose readiness never hits 100% */
+{
+  const BUNK = [["garage", "The garage", "Shared with the lawnmower. Lawnmower outranks you."], ["base", "The basement", "Finished, technically. The dehumidifier is on your side."], ["truck", "The truck bed", "Mobile. Covered by a tarp. Very tactical."], ["mom", "Mom's house", "She has a pantry and she believes in you."]];
+  const AISLES = { food: "Food", gear: "Tactical gear", comms: "Comms", morale: "Morale", money: "Currency" };
+  const ITEMS = [
+    ["food", "Shelf-stable lasagna, 25-year bucket", 189, "Tastes like 2051. Feeds one man for a weekend.", 1],
+    ["food", "Beef jerky, 40 lb sack", 260, "Enough jerky to outlast the conflict and your molars.", 0],
+    ["food", "Powdered eggs (eagle-shaped)", 44, "Just add water and resolve.", 0],
+    ["food", "Emergency nacho cheese drum", 72, "Shelf life: forever. Nobody knows why.", 1],
+    ["food", "Freeze-dried apple pie, single slice", 29, "As American as it gets. One slice. Ration it.", 0],
+    ["gear", "Tactical fanny pack", 119, "Holds one granola bar and a sense of purpose.", 1],
+    ["gear", "Tactical spatula", 64, "Flips burgers. Flips the script.", 1],
+    ["gear", "Camo onesie (hunter orange trim)", 88, "Invisible to deer, visible to deer hunters.", 1],
+    ["gear", "Night-vision sunglasses", 140, "Can't see at night or during the day. Look incredible.", 1],
+    ["gear", "Foil hat, 3-pack (5G rated)", 18, "Blocks 5G, 4G and your wife's concerns.", 0],
+    ["gear", "Generator for the boat", 899, "Powers the boat while the boat is in the driveway.", 0],
+    ["comms", "Walkie-talkies tuned to the podcast", 79, "Only receive. The podcast does not know you exist.", 0],
+    ["comms", "Encrypted group chat (it's Facebook)", 0, "Fully secure. Your aunt is the admin.", 0],
+    ["comms", "Carrier pigeon (trained by geese)", 210, "Loyalties unclear. See The Patriot Board.", 0],
+    ["comms", "Bullhorn, says 'WAKE UP' only", 55, "One setting. That's all you'll need.", 0],
+    ["morale", "Flag for your flag", 40, "Because one layer of patriotism is not enough.", 0],
+    ["morale", "Signed photo of a truck", 35, "Not signed by anyone famous. Signed by the truck.", 0],
+    ["morale", "Grievance journal, 600 pages", 25, "Lined. Pre-filled. Just sign at the bottom.", 0],
+    ["morale", "Laminated Constitution (abridged)", 19, "The good parts, as decided by the laminator.", 0],
+    ["money", "Commemorative Coin Commemorating the Coin", 412, "Accepted at zero stores. Value up 1.3% every 0.4 seconds.", 0],
+    ["money", "Gold bar (gold-plated)", 999, "Gold on the outside. Lasagna on the inside.", 0],
+    ["money", "Crypto on a USB stick (password: lost)", 1200, "Worth millions, theoretically, permanently.", 0],
+    ["money", "Bag of quarters for the laundromat", 25, "The only currency that will survive. Actually useful.", 0]
+  ];
+  let bunk = "garage", aisle = "food"; const inv = {};
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const money = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const tabs = (box, list, cur, on) => { box.textContent = ""; list.forEach(([k, label]) => { const b = el("button", "btn", label); b.type = "button"; b.setAttribute("aria-pressed", String(k === cur)); b.addEventListener("click", () => on(k)); box.append(b); }); };
+  const draw = () => {
+    tabs($("pr-bunk"), BUNK, bunk, (k) => { bunk = k; draw(); });
+    tabs($("pr-aisle"), Object.entries(AISLES), aisle, (k) => { aisle = k; draw(); });
+    const cat = $("pr-cat"); cat.textContent = "";
+    ITEMS.forEach((it, i) => {
+      if (it[0] !== aisle) return;
+      const li = el("li"), name = el("b", null, it[1]);
+      if (it[4]) name.append(el("span", "tag", "TACTICAL"));
+      const add = el("button", "btn primary", `Add · ${it[2] ? money(it[2]) : "Free"}`); add.type = "button";
+      add.addEventListener("click", () => { inv[i] = (inv[i] || 0) + 1; draw(); });
+      li.append(name, add, el("span", "tm", it[3])); cat.append(li);
+    });
+    const ul = $("pr-inv"); ul.textContent = "";
+    let spent = 0, count = 0;
+    Object.entries(inv).forEach(([i, q]) => {
+      if (!q) return; const it = ITEMS[i]; spent += it[2] * q; count += q;
+      const li = el("li"), r = el("span", "row");
+      const minus = el("button", "btn", "−"), plus = el("button", "btn", "+");
+      minus.type = plus.type = "button"; minus.setAttribute("aria-label", "Remove one " + it[1]); plus.setAttribute("aria-label", "Add one " + it[1]);
+      minus.addEventListener("click", () => { inv[i]--; draw(); }); plus.addEventListener("click", () => { inv[i]++; draw(); });
+      r.append(minus, plus);
+      li.append(el("b", null, `${q} × ${it[1]}`), r, el("span", "tm", money(it[2] * q))); ul.append(li);
+    });
+    const pct = count ? Math.min(99, Math.round(99 * (1 - Math.exp(-count / 9)))) : 0;
+    const B = BUNK.find((b) => b[0] === bunk);
+    const lines = [[0, "You are a sitting duck."], [20, "You could last until lunch."], [45, "You could last until Tuesday. War starts Wednesday."], [70, "Almost ready. Almost. Buy more."], [90, "So close. The last 1% costs $40,000."], [99, "99%. Still not enough. Nothing is ever enough."]];
+    $("pr-m").style.width = pct + "%";
+    $("pr-ready").textContent = `Readiness: ${pct}%. ${lines.filter((l) => pct >= l[0]).pop()[1]}`;
+    $("pr-total").textContent = `Bunker: ${B[1]} (${B[2]}) · Spent: ${money(spent)} · Monthly payment: ${money(spent / 84 * 1.29)} for 84 months`;
+    $("pr-days").textContent = String(6 + (count % 3));
+  };
+  draw();
 }
 
 /* Gild-er demo: the same gilding the extension does, applied to this page */
