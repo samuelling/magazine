@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAGAzine</title>
-<meta name="claude:search" content="MAGAzine is a satirical parody zine site in a photocopied riso style, with a big misregistered masthead and a pinboard of taped clippings with gold seals. Each clipping opens a small satirical toy: a flag-stacking pickup truck, a grievance generator, a trucker-hat maker, an ever-rising commemorative coin, a do-your-own-research search box, a persecution meter, a boat parade with air horns, and Gild-er, a browser extension that turns every website gold. Political satire and parody magazine.">
+<meta name="claude:search" content="MAGAzine is a satirical parody zine site in a photocopied riso style, with a big misregistered masthead and a pinboard of taped clippings with gold seals. Each clipping opens a small satirical toy: a flag-stacking pickup truck, a grievance generator, a trucker-hat maker, an ever-rising commemorative coin, a do-your-own-research search box, a persecution meter, a boat parade with air horns, a conspiracy message board full of generated threads, and Gild-er, a browser extension that turns every website gold. Political satire and parody magazine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Courier+Prime:wght@400;700&family=Spline+Sans:wght@400;500;600&display=swap">
@@ -99,7 +99,7 @@ a{color:var(--red)}a:focus-visible,button:focus-visible,input:focus-visible{outl
 </style>
 <main>
   <section class="wrap" aria-labelledby="issue-h">
-    <div class="sect"><h2 id="issue-h">This issue</h2><p>The Grievance Issue. Eight pieces, all satire, all priced to move.</p></div>
+    <div class="sect"><h2 id="issue-h">This issue</h2><p>The Grievance Issue. Nine pieces, all satire, all priced to move.</p></div>
     <div class="board" id="board"></div>
   </section>
 
@@ -161,6 +161,21 @@ input[type=text]{font:16px var(--body);padding:10px 12px;border:1.5px solid var(
 .meter{height:22px;border:1.5px solid var(--toner);background:var(--paper)}.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
 .q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
 .q .btn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+dialog.wide{width:min(920px,calc(100% - 24px))}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:10px 12px;background:var(--red);color:#fff;font:700 .85rem/1.3 var(--type)}
+.fhead b{font:400 1.2rem/1 var(--display)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs .btn[aria-pressed=true]{background:var(--toner);color:var(--paper)}
+.threads{list-style:none;margin:0;padding:0;border-top:2px solid var(--toner)}
+.threads>li{border-bottom:1px solid var(--rule)}
+.th{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:inherit;padding:10px 4px;font:inherit;cursor:pointer}
+.th:hover{background:color-mix(in srgb,var(--red) 7%,transparent)}
+.av{width:36px;height:36px;display:grid;place-items:center;font:700 .8rem/1 var(--type);color:#fff;border-radius:3px}
+.tt{font-weight:600;line-height:1.3;overflow-wrap:anywhere}.tm{font:400 .8rem/1.4 var(--type);color:var(--muted)}
+.tc{font:700 .8rem/1.3 var(--type);text-align:right;color:var(--red);white-space:nowrap}
+.posts{list-style:none;margin:0 0 12px;padding:0 0 0 14px;border-left:3px solid var(--red)}
+.post{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px dashed var(--rule)}
+.post p{margin:2px 0}.sig{font:400 .78rem/1.3 var(--type);color:var(--muted);border-top:1px solid var(--rule);padding-top:4px;margin-top:6px}
+.mod{font:700 .82rem/1.3 var(--type);color:var(--blue);padding:8px 0}
 .vid{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:start}
 @media(max-width:460px){.vid{grid-template-columns:1fr}}
 </style>
@@ -211,6 +226,22 @@ input[type=text]{font:16px var(--body);padding:10px 12px;border:1.5px solid var(
     <svg id="lake" viewBox="0 0 600 280" role="img" aria-label="A lake that fills with boats and their wakes"></svg>
     <div class="row"><button class="btn primary" id="bt-add" type="button">Launch a boat (horn)</button><button class="btn" id="bt-reset" type="button">Calm waters</button></div>
     <p class="read" id="bt-read" aria-live="polite">0 boats · dock status: dry</p>
+  </div>
+
+  <div class="pane" data-p="forum">
+    <div class="fhead"><b>THE PATRIOT BOARD</b><span>Est. 1776 (online since Tuesday) · <span id="fo-on">0</span> patriots online · 0 moderators (they got to them)</span></div>
+    <div class="row">
+      <div class="tabs" id="fo-sort" role="group" aria-label="Sort threads">
+        <button class="btn" type="button" data-s="hot" aria-pressed="true">Hot</button>
+        <button class="btn" type="button" data-s="new" aria-pressed="false">New</button>
+        <button class="btn" type="button" data-s="angry" aria-pressed="false">Most angry</button>
+      </div>
+      <input type="text" id="fo-q" placeholder="Search the truth" aria-label="Search threads">
+    </div>
+    <p class="small" id="fo-count"></p>
+    <ul class="threads" id="fo-list"></ul>
+    <div class="row"><button class="btn primary" type="button" id="fo-more">Load 60 more threads (they can't stop us)</button></div>
+    <p class="small">Every user, politician and theory here is made up by a random number generator. So are the real ones, probably.</p>
   </div>
 
   <div class="pane" data-p="gild">
@@ -282,6 +313,7 @@ const ART = {
   research: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><rect class="t" x="60" y="18" width="180" height="84" rx="8"/><path class="r" d="M138 44l28 16-28 16z"/><rect class="r" x="60" y="96" width="140" height="6"/><text x="150" y="116" text-anchor="middle" font-family="Courier Prime,monospace" font-size="10" class="t">47:12 · recorded in a parked car</text></svg>`,
   meter: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><path class="s" d="M70 100a80 80 0 0 1 160 0"/><path d="M70 100a80 80 0 0 1 40-69" stroke="var(--blue)" stroke-width="10" fill="none"/><path d="M190 31a80 80 0 0 1 40 69" stroke="var(--red)" stroke-width="10" fill="none"/><path class="t" d="M147 100l4-80 4 80z" transform="rotate(48 151 100)"/><circle class="t" cx="151" cy="100" r="8"/></svg>`,
   gild: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#94671A"/><stop offset=".5" stop-color="#F8E39A"/><stop offset="1" stop-color="#B8862A"/></linearGradient></defs><rect x="50" y="14" width="200" height="92" rx="6" fill="url(#gg)" stroke="var(--toner)" stroke-width="3"/><rect x="50" y="14" width="200" height="18" rx="6" class="t"/><circle cx="64" cy="23" r="4" class="r"/><circle cx="78" cy="23" r="4" fill="#E2B64A"/><rect x="70" y="44" width="110" height="10" fill="#7A5512"/><rect x="70" y="62" width="160" height="6" fill="#94671A"/><rect x="70" y="74" width="140" height="6" fill="#94671A"/><rect x="70" y="86" width="90" height="6" fill="#94671A"/><path d="M226 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff8d0"/><text x="236" y="98" text-anchor="end" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#3F2A06">24K</text></svg>`,
+  forum: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><rect x="40" y="10" width="220" height="100" class="p" stroke="var(--toner)" stroke-width="3"/><rect x="40" y="10" width="220" height="16" class="r"/>${[34,54,74,94].map((y,i)=>`<rect x="50" y="${y}" width="12" height="12" class="${i%2?"b":"t"}"/><rect x="70" y="${y+1}" width="${150-i*22}" height="5" class="t"/><rect x="70" y="${y+8}" width="${80+i*14}" height="3" fill="var(--muted)"/><text x="250" y="${y+10}" text-anchor="end" font-family="Courier Prime,monospace" font-weight="700" font-size="10" class="r">${[812,77,1776,3][i]}</text>`).join("")}<text x="250" y="22" text-anchor="end" font-family="Bowlby One SC,Impact" font-size="10" fill="#fff">!!!</text></svg>`,
   boats: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><rect class="b" x="0" y="80" width="300" height="40" opacity=".25"/>${[40,120,200].map((x,i)=>`<path class="t" d="M${x} 80h64l-10 14h-48z"/><rect class="t" x="${x+30}" y="${46-i*4}" width="2.5" height="${34+i*4}"/><rect class="${i%2?"b":"r"}" x="${x+32.5}" y="${46-i*4}" width="20" height="12"/>`).join("")}<path class="s" d="M10 104q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/></svg>`
 };
 
@@ -293,10 +325,11 @@ const WORKS = [
   { id: "research", kind: "Tool", price: "Free", title: "Do Your Own Research", blurb: "A search engine for independent thinkers. Ask it anything and it finds the one source you need: a 47-minute video recorded in a parked car. Research complete.", go: "Research" },
   { id: "meter", kind: "Quiz", price: "Free", title: "Persecution Meter", blurb: "Six questions to measure how under siege you are today. A store said Happy Holidays? Your phone updated itself overnight? Find out where you land.", go: "Measure" },
   { id: "boats", kind: "Sound", price: "Free (fuel extra)", title: "Boat Parade", blurb: "Launch boats onto a quiet lake, each with a flag and an air horn. The horns stack into a chord. The wakes stack into a flood. The dock does not survive.", go: "Launch" },
+  { id: "forum", kind: "Forum", price: "Free (your peace)", title: "The Patriot Board", blurb: "A message board with hundreds of threads, all written by a random number generator that has done its own research. Wind turbines, Big Thermostat, the birds, the metric system. Every post is angrier than the last, and nobody has slept since 2019.", go: "Enter the board" },
   { id: "gild", kind: "Extension", price: "Free (no gold)", title: "Gild-er", blurb: "A browser extension for Chrome and Safari that gilds every website you visit. Your bank, your email, your recipes: 24 karats, every pixel. Three settings, from Gold-plated up to Gaudy, which adds sheen and sparkles.", go: "Gild something" }
 ];
 
-const tilts = [-1.2, .9, -.6, 1.3, -1, .5, -1.4, .8];
+const tilts = [-1.2, .9, -.6, 1.3, -1, .5, -1.4, 1.1, .8];
 $("board").innerHTML = WORKS.map((w, i) => `
   <article class="clip" style="--tilt:${tilts[i]}deg;--tape:${i % 2 ? 4 : -3}deg">
     <svg class="seal" style="--sr:${8 + (i * 7) % 14}deg" viewBox="-43 -43 86 112" aria-label="Gold seal: Proudly made in USA (manufactured in China)"><use href="#sealtpl"/></svg>
@@ -313,6 +346,7 @@ const open = (id) => {
   const w = WORKS.find((x) => x.id === id);
   $("pl-title").textContent = w.title;
   D.querySelectorAll(".pane").forEach((p) => (p.hidden = p.dataset.p !== id));
+  D.classList.toggle("wide", id === "forum");
   D.showModal();
   if (id === "coin") coinStart();
 };
@@ -453,6 +487,112 @@ $("bt-add").addEventListener("click", () => {
 });
 $("bt-reset").addEventListener("click", () => { boats = []; drawLake(); });
 drawLake();
+
+/* The Patriot Board: hundreds of procedurally generated threads, seeded so the "truth" stays put */
+{
+  let seed = 1787; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const P = (a) => a[Math.floor(R() * a.length)];
+  const S = ["wind turbines", "daylight saving time", "the birds", "oat milk", "5G towers", "the metric system", "my HOA", "electric cars", "the self-checkout", "fluoride", "the new cereal box font", "QR codes on menus", "the moon", "the cloud (the computer one)", "geese", "roundabouts", "my smart fridge", "the weather app", "salad", "the post office", "bike lanes", "the Fed", "Big Thermostat", "public radio", "kombucha", "the little stickers on fruit", "low-flow showerheads", "LED bulbs", "the clocks at the mall", "decaf", "the shrinking candy bar", "tiny houses", "the new emoji update", "lane-keep assist", "the airport water bottle rule", "public libraries", "pickleball", "crosswalk buttons", "the ozone layer", "almond milk"];
+  const V = ["is controlled by", "is a front for", "was invented by", "is spying on us for", "is secretly funded by", "reports directly to", "was replaced in 2014 by a copy made by", "takes orders from", "is being used as a test run by"];
+  const X = ["the Globalist Book Club", "Big Kale", "Senator Bernard Kale (D)", "Mayor Lisa Quinoa (D)", "Congresswoman Wendy Oatley (D)", "Governor Tad Prius (D)", "the Deep State bowling league", "Canadian geese", "the Metric Cartel", "the Lizard Caucus", "a secret council of librarians", "the people who invented the roundabout", "Big Thermostat", "the Woke Yogurt Lobby", "the Trilateral Commission of Substitute Teachers", "the Department of Leap Years", "Ambassador Gary Soy (D)", "a Zoom call that never ended", "the Illuminati's PTA", "Big Recycling"];
+  const T = [
+    (s, v, x) => `PROOF: ${s} ${v} ${x}`, (s) => `Nobody is talking about ${s}`, (s) => `Just asking questions about ${s}`,
+    (s) => `${s}?? Coincidence?? I think NOT`, (s, v, x) => `My cousin works at the mall and says ${s} ${v} ${x}`,
+    (s) => `Day ${Math.floor(R() * 900) + 2} of being silenced about ${s}`, (s) => `BOMBSHELL about ${s} (do NOT delete)`,
+    (s) => `Who benefits from ${s}? Follow the money`, (s, v, x) => `Connected the dots: ${x} + ${s} = ???`,
+    (s) => `Anyone else's wife notice something off about ${s}`, (s) => `I will not comply with ${s}`,
+    (s) => `They don't want you to know this about ${s}`, (s) => `Laminated my research on ${s}. AMA`,
+    (s) => `Is it just me or did ${s} get worse since Tuesday`, (s) => `URGENT: ${s} (phone at 3%)`,
+    (s, v, x) => `Leaked memo shows ${x} planned ${s} in 1998`, (s) => `Boycotting ${s} (again) (still)`
+  ];
+  const BODY = [
+    (s, v, x) => `I've been saying this for YEARS. ${s} ${v} ${x}. Look at it. LOOK AT IT.`,
+    (s) => `So I was at the hardware store and the guy wouldn't make eye contact when I asked about ${s}. Draw your own conclusions.`,
+    (s, v, x) => `Did my own research (two videos, one podcast, a dream) and it all points to ${x}. ${s} is just the beginning.`,
+    (s) => `I am SO ANGRY about ${s} that I repainted my mailbox. Twice. Red, then also red.`,
+    (s) => `Moved the router to the garage. Put foil on ${s}. Wife is concerned. That's how I know it's working.`,
+    (s, v, x) => `Haven't slept since 2019 because of ${s}. ${x} is counting on you being tired. I am not tired. I am VERY tired.`,
+    (s) => `Called my representative about ${s}. Got the voicemail. Voicemail is how they get you.`,
+    (s, v, x) => `They used to just give you ${s}. Now you need an APP. Who made the app? ${x}. Every time.`,
+    (s) => `Things were better before ${s}. I don't remember exactly when "before" was. But it was better.`,
+    (s, v, x) => `Printed this whole thread and mailed it to ${x}. If I go quiet, it's because of ${s}.`,
+    (s) => `Took a picture of ${s} and zoomed in until it was just squares. What are they hiding in the squares.`
+  ];
+  const RE = [
+    () => "Wake up people!!!", () => "Did my own research. 100% true.", () => "This is exactly what they'd WANT you to think.",
+    () => "My uncle saw this too.", () => "Mods are deleting this. Screenshot everything.", () => "Source?",
+    () => "The source is I KNOW.", () => "Bought another flag to cope.", () => "Saving this before it's gone.",
+    () => "This is why I keep my gold in the truck.", (s) => `First they came for ${s}. I said nothing. Then I said a lot.`,
+    (s) => `Cancelled my subscription to ${s}. I never had one. Cancelled it harder.`, () => "Not reading all that but I agree and I'm furious.",
+    () => "Sent this to my whole family. Thanksgiving is cancelled again.", (s) => `${s} took my job. I was retired but still.`,
+    () => "Based.", () => "BASED.", () => "Ok but have you considered it's worse than that", (s, x) => `Follow the money. The money leads to ${x}.`,
+    () => "Just here to say I'm angry. Carry on.", () => "Typing this from the bunker. Wi-Fi is great down here actually.",
+    () => "My doctor says I need to lower my blood pressure. My doctor works for them.", () => "Can confirm. Source: I'm scared."
+  ];
+  const UA = ["Eagle", "Truth", "Freedom", "Patriot", "Liberty", "Bald", "Grill", "Truck", "Bunker", "Flag", "Diesel", "Thunder", "Musket", "Rebel", "Bacon", "Hawk"];
+  const UB = ["Dad", "Seeker", "Frank", "Mom", "Warrior", "Uncle", "Guy", "Pilled", "Hammer", "Lady", "Brad", "Nana", "Tom", "Steve", "Sentinel"];
+  const UN = ["1776", "1787", "4Life", "", "_Real", "2", "_NotABot", "USA", "1812", "_Original", "Unbanned", "Awake"];
+  const SIG = ["Proud owner of 9 flags and counting", "Not a bot. Bots can't feel rage.", "Lurker since 1776", "Wife's account, she doesn't know", "Do your own research (I did yours too)", "Typed with one finger, the other is on the horn", "Gold seal member (manufactured in China)", "Free speech absolutist (mods ban liberals pls)"];
+  const COLS = ["#C8102E", "#1F3F99", "#18181B", "#94671A", "#5B6B2E", "#7A1F3D"];
+  const user = () => P(UA) + P(UB) + P(UN);
+  const mkThread = (i) => {
+    const s = P(S), v = P(V), x = P(X), name = user();
+    const replies = Math.floor(R() ** 2 * 1800) + 2, based = Math.floor(R() ** 1.6 * 9000), anger = Math.floor(R() * 100);
+    return { i, s, v, x, name, col: P(COLS), title: P(T)(s, v, x), body: P(BODY)(s, v, x), replies, based, anger, age: i * 7 + Math.floor(R() * 40), seed: Math.floor(R() * 1e9), locked: R() < .08, pinned: i < 2 };
+  };
+  const ago = (m) => m < 60 ? `${m} min ago` : m < 1440 ? `${Math.floor(m / 60)} hours ago` : `${Math.floor(m / 1440)} days ago`;
+  const ini = (n) => n.replace(/[^A-Z]/g, "").slice(0, 2) || n.slice(0, 2).toUpperCase();
+  let threads = [], sort = "hot", shown = 120;
+  const grow = (n) => { while (threads.length < n) threads.push(mkThread(threads.length)); };
+  grow(120);
+  threads[0].title = "READ BEFORE POSTING: Rules (there are no rules, that's the point)"; threads[1].title = "Official thread: what did the birds do this week";
+
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const av = (name, col) => { const a = el("span", "av", ini(name)); a.style.background = col; return a; };
+  const openThread = (t, li) => {
+    const old = li.querySelector(".posts"); if (old) { old.remove(); return; }
+    const save = seed; seed = t.seed;
+    const ul = el("ul", "posts");
+    const add = (name, col, text, when) => {
+      const p = el("li", "post"); p.append(av(name, col));
+      const b = el("div"); b.append(el("p", "tm", `${name} · ${when}`), el("p", null, text), el("p", "sig", P(SIG))); p.append(b); ul.append(p);
+    };
+    add(t.name, t.col, t.body, ago(t.age));
+    const n = 6 + Math.floor(R() * 10);
+    for (let k = 0; k < n; k++) {
+      const s2 = R() < .5 ? t.s : P(S);
+      let txt = P(RE)(s2, t.x);
+      if (R() < .35) txt += " " + P(BODY)(P(S), P(V), P(X));
+      add(user(), P(COLS), txt, ago(Math.max(1, t.age - k * 3)));
+    }
+    if (t.locked) ul.append(el("li", "mod", "Mod note: thread locked for being too true."));
+    else ul.append(el("li", "mod", `${t.replies - n} more replies hidden by the Deep State. ${t.based.toLocaleString()} patriots said Based.`));
+    seed = save; li.append(ul);
+  };
+  const draw = () => {
+    const q = $("fo-q").value.trim().toLowerCase();
+    let list = threads.slice(0, shown);
+    if (q) list = list.filter((t) => (t.title + " " + t.body + " " + t.name).toLowerCase().includes(q));
+    const by = { hot: (a, b) => (b.pinned - a.pinned) || (b.based + b.replies * 3) - (a.based + a.replies * 3), new: (a, b) => a.age - b.age, angry: (a, b) => b.anger - a.anger };
+    list.sort(by[sort]);
+    const ul = $("fo-list"); ul.textContent = "";
+    for (const t of list) {
+      const li = el("li"), b = el("button", "th"); b.type = "button";
+      const mid = el("span"); mid.append(el("span", "tt", (t.pinned ? "📌 " : "") + (t.locked ? "🔒 " : "") + t.title), el("span", "tm", ` · ${t.name} · ${ago(t.age)}`));
+      const right = el("span", "tc"); right.append(`${t.replies.toLocaleString()} replies`, document.createElement("br"), sort === "angry" ? `anger ${t.anger}%` : `${t.based.toLocaleString()} based`);
+      b.append(av(t.name, t.col), mid, right);
+      b.addEventListener("click", () => openThread(t, li));
+      li.append(b); ul.append(li);
+    }
+    $("fo-count").textContent = `${list.length} of ${threads.length} threads shown${q ? ` matching "${$("fo-q").value.trim()}"` : ""}. The board never ends.`;
+    $("fo-on").textContent = (8000 + Math.floor(Math.random() * 900)).toLocaleString();
+  };
+  $("fo-sort").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (!b) return; sort = b.dataset.s; $("fo-sort").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); });
+  $("fo-q").addEventListener("input", draw);
+  $("fo-more").addEventListener("click", () => { shown += 60; grow(shown); draw(); });
+  draw();
+  addEventListener("claude:export", (e) => e.detail?.setRows?.("#fo-list", threads.slice(0, shown).map((t) => ({ Thread: t.title, Poster: t.name, Replies: t.replies, Based: t.based }))));
+}
 
 /* Gild-er demo: the same gilding the extension does, applied to this page */
 {

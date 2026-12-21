@@ -1,6 +1,6 @@
 # MAGAzine
 
-A satirical parody issue of [megaZINE](https://megazine.org): taped clippings, gold seals and eight small toys (Flag Stacker, Grievance Generator, Hat Maker, the Coin Commemorating the Coin, Do Your Own Research, Persecution Meter, Boat Parade, Gild-er). The cursor is a flag that fires fireworks and rolls coal.
+A satirical parody issue of [megaZINE](https://megazine.org): taped clippings, gold seals and nine small toys (Flag Stacker, Grievance Generator, Hat Maker, the Coin Commemorating the Coin, Do Your Own Research, Persecution Meter, Boat Parade, The Patriot Board, Gild-er). The cursor is a flag that fires fireworks and rolls coal.
 
 Live at https://linglab.org/magazine/
 
