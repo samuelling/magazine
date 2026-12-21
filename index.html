@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGAzine</title>
+<meta name="claude:search" content="MAGAzine is a satirical parody zine site in a photocopied riso style, with a big misregistered masthead and a pinboard of taped clippings with gold seals. Each clipping opens a small satirical toy: a flag-stacking pickup truck, a grievance generator, a trucker-hat maker, an ever-rising commemorative coin, a do-your-own-research search box, a persecution meter and a boat parade with air horns. Political satire and parody magazine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Courier+Prime:wght@400;700&family=Spline+Sans:wght@400;500;600&display=swap">
+<style>
+/* megaZINE's photocopied layout, re-inked: toner + flag red, with blue for misregistration. */
+:root{--paper:#ECEDE9;--sheet:#F8F8F5;--toner:#18181B;--muted:#595E66;--rule:#C6C9C4;--red:#C8102E;--blue:#1F4FD6;--blend:multiply;
+--display:"Bowlby One SC","Arial Black",Impact,sans-serif;--body:"Spline Sans","Helvetica Neue",Arial,sans-serif;--type:"Courier Prime","Courier New",monospace;
+--gold-hi:#F8E39A;--gold:#D8A83A;--gold-lo:#94671A;--gold-ink:#3F2A06;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#101217;--sheet:#171A21;--toner:#ECEBE5;--muted:#A0A6AF;--rule:#2B303A;--red:#FF5A6E;--blue:#7DA2FF;--blend:screen}}
+:root[data-theme=dark]{--paper:#101217;--sheet:#171A21;--toner:#ECEBE5;--muted:#A0A6AF;--rule:#2B303A;--red:#FF5A6E;--blue:#7DA2FF;--blend:screen;color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--toner);font:400 1rem/1.55 var(--body);overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+a{color:var(--red)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;min-height:40px;font:700 .82rem/1 var(--type);border:1.5px solid var(--toner);background:transparent;color:var(--toner);padding:9px 12px;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--toner);color:var(--paper)}.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{padding-block:40px 28px;border-bottom:2px solid var(--toner)}
+.kicker{font:700 .78rem/1 var(--type);letter-spacing:.14em;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted)}
+.kicker .theme{margin-left:auto}
+.mast-row{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:0 clamp(10px,2.4vw,28px);margin:18px 0 14px}
+.qr-col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.flagqr{width:calc(clamp(3.4rem,15vw,10.5rem)*.86);aspect-ratio:1;transform:rotate(-1.5deg);background:#F8F8F5;padding:5%}
+.flagqr svg{display:block;width:100%;height:100%}
+.logo{position:relative;display:inline-block;max-width:100%;font:400 clamp(3.4rem,15vw,10.5rem)/.86 var(--display);letter-spacing:-.02em;margin:0;isolation:isolate}
+.logo .lc{font-family:var(--body);font-weight:600;letter-spacing:-.04em;font-size:.6em;vertical-align:.7em;margin-left:.06em;color:var(--red)}
+.logo .ink{position:relative;z-index:1;cursor:pointer}
+.logo .mis{position:absolute;left:0;top:0;color:var(--blue);mix-blend-mode:var(--blend);transform:translate(.035em,.03em) rotate(-.6deg);transform-origin:left top;pointer-events:none;z-index:2;opacity:.85;white-space:nowrap}
+.logo .mis .lc{color:var(--blue)}
+@keyframes ji{20%{transform:translate(-.014em,.006em)}45%{transform:translate(.012em,-.01em) skewX(-1.2deg)}70%{transform:translate(-.006em,.004em)}}
+@keyframes jm{20%{transform:translate(.075em,.012em) rotate(-1.3deg)}45%{transform:translate(.008em,.055em) rotate(.25deg)}70%{transform:translate(.055em,.038em) rotate(-.95deg)}}
+.logo.jit .ink{animation:ji .34s steps(1,end)}.logo.jit .mis{animation:jm .34s steps(1,end)}
+.what summary{display:inline-flex;list-style:none;cursor:pointer;font:700 .82rem/1 var(--type);letter-spacing:.08em;border:1.5px solid var(--toner);padding:7px 11px;transform:rotate(-1deg)}
+.what summary::-webkit-details-marker{display:none}
+.what[open] summary,.what summary:hover{background:var(--toner);color:var(--paper)}
+.what .note{position:absolute;left:0;top:calc(100% + 10px);z-index:20;width:min(64ch,calc(100% - 7px));padding:16px 18px;background:color-mix(in srgb,var(--red) 10%,var(--paper));border:2px solid var(--red);box-shadow:7px 7px 0 var(--blue);display:flex;flex-direction:column;gap:10px}
+.what .note p{margin:0}.what .sig{font:400 .85rem/1.4 var(--type);color:var(--muted)}
+.stamp{margin-top:22px;display:inline-flex;flex-wrap:wrap;gap:4px 14px;border:2px solid var(--red);color:var(--red);padding:10px 14px;font:700 .9rem/1.3 var(--type);transform:rotate(-1.2deg)}
+</style>
+<header class="wrap mast">
+  <div class="kicker"><span>Issue 01 · January 2027</span><span>Free*</span><span class="theme">Between freedom and fees</span></div>
+  <div class="mast-row">
+    <div class="qr-col">
+      <div class="flagqr" id="flagqr" role="img" aria-label="A decorative QR-looking square made of stars and stripes. It does not scan."></div>
+      <details class="what" id="what">
+        <summary>what?</summary>
+        <div class="note">
+          <p>MAGAzine is the patriotic edition of a zine that used to be about weird little apps. Then we noticed the weirdest little things on the internet were already for sale, at $99 each, with a certificate of authenticity.</p>
+          <p>So we made our own: tools for grievance, toys for flags, and merch you can't hold. Every piece is satire. Every price is fake. No eagles were harmed.</p>
+          <p>*Free, plus $34.99 shipping and handling for a website.</p>
+          <p class="sig">– The Editors (concerned)</p>
+        </div>
+      </details>
+    </div>
+    <h1 class="logo" id="logo" aria-label="MAGAzine"><span class="ink" role="button" tabindex="0" title="Salute">MAGA<span class="lc">zine</span></span><span class="mis" aria-hidden="true">MAGA<span class="lc">zine</span></span></h1>
+  </div>
+  <div class="stamp"><span>Official member #000001</span><span>Your card is in the mail</span><span>(it is not)</span></div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="seal-gold" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="var(--gold-hi)"/><stop offset=".55" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--gold-lo)"/></radialGradient>
+    <path id="seal-top" d="M -31 0 A 31 31 0 0 1 31 0"/>
+    <path id="seal-bot" d="M -37 0 A 37 37 0 0 0 37 0"/>
+  </defs>
+</svg>
+
+<style>
+.sect{padding-block:30px 8px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px}
+.sect h2{font:400 clamp(1.6rem,4vw,2.2rem)/1 var(--display);margin:0}
+.sect p{margin:0;font:400 .9rem/1.4 var(--type);color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 22px;padding:18px 0 20px}
+.clip{position:relative;background:var(--sheet);border:1px solid var(--rule);padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;transform:rotate(var(--tilt,0deg));transition:transform .25s ease;box-shadow:0 1px 0 var(--rule)}
+.clip:hover{transform:rotate(0)}
+.clip::before{content:"";position:absolute;top:-9px;left:50%;width:74px;height:18px;transform:translateX(-50%) rotate(var(--tape,-3deg));background:color-mix(in srgb,var(--red) 20%,transparent);border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
+.meta{display:flex;justify-content:space-between;gap:8px;padding-right:70px}
+.kind{font:700 .72rem/1 var(--type);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.price{font:700 .72rem/1 var(--type);color:var(--muted)}
+.clip h3{font:400 1.55rem/1.05 var(--display);margin:2px 0 0;padding-right:70px;text-wrap:balance}
+.clip p{margin:0;font-size:.96rem}
+.clip .art{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--paper)}
+.clip .go{margin-top:auto;padding-top:4px}
+.seal{position:absolute;top:-20px;right:-14px;z-index:4;width:86px;height:86px;transform:rotate(var(--sr,9deg));filter:drop-shadow(0 1px 1.5px rgb(0 0 0/.3))}
+.seal text{font-family:var(--type);font-weight:700;fill:var(--gold-ink)}.seal .name{font-family:var(--display)}
+.art .t{fill:var(--toner)}.art .r{fill:var(--red)}.art .b{fill:var(--blue)}.art .p{fill:var(--sheet)}.art .s{stroke:var(--toner);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<main>
+  <section class="wrap" aria-labelledby="issue-h">
+    <div class="sect"><h2 id="issue-h">This issue</h2><p>The Grievance Issue. Seven pieces, all satire, all priced to move.</p></div>
+    <div class="board" id="board"></div>
+  </section>
+
+<style>
+.shelf{list-style:none;margin:0;padding:0 0 10px;border-top:1px solid var(--rule)}
+.shelf li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.shelf b{font:400 1.15rem/1.2 var(--display)}.shelf span{font:400 .9rem/1.4 var(--type);color:var(--muted)}
+</style>
+  <section class="wrap" aria-labelledby="back-h">
+    <div class="sect"><h2 id="back-h">Back issues</h2><p>Every sheet we've folded, still online, still disputed.</p></div>
+    <ul class="shelf">
+      <li><b>Issue 00 · The Real Issue 01</b><span>The first issue. It was stolen from us. We have a binder about it.</span></li>
+      <li><b>Issue −1 · The Good Old Days</b><span>Undated. Everything was cheaper and nobody can say exactly when.</span></li>
+      <li><b>Issue 01 (Gold Edition)</b><span>Same issue, gold-plated, $400. Sold out. Restocked. Sold out.</span></li>
+    </ul>
+  </section>
+
+<style>
+.submit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;padding-bottom:30px}
+.submit>div{background:var(--sheet);border:1px solid var(--rule);padding:18px;display:flex;flex-direction:column;gap:10px}
+.submit h3{font:400 1.3rem/1.1 var(--display);margin:0}.submit p{margin:0}
+.steps{margin:0;padding-left:1.3em}
+</style>
+  <section class="wrap" aria-labelledby="submit-h">
+    <div class="sect"><h2 id="submit-h">Put something in</h2></div>
+    <div class="submit">
+      <div>
+        <h3>Send us a tip</h3>
+        <p>We will believe it. Submissions are reviewed by our fact-checking department, which is a guy named Doug with strong feelings.</p>
+        <ol class="steps"><li>Write your tip in all capital letters.</li><li>Add "share before they delete this".</li><li>Mail it to yourself, then forward it to everyone.</li></ol>
+      </div>
+      <div>
+        <h3>Get your seal</h3>
+        <p>Every piece carries a gold foil seal guaranteeing it was proudly made in the USA. The small print on the bottom of the seal is also a guarantee.</p>
+        <svg class="seal" style="position:static;transform:rotate(-6deg)" viewBox="-43 -43 86 86" aria-label="Gold seal: Proudly made in USA, assembled abroad"><use href="#sealtpl"/></svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+footer{border-top:2px solid var(--toner);padding-block:18px 36px;font:400 .85rem/1.5 var(--type);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+</style>
+<footer class="wrap">
+  <span>MAGAzine · a parody issue of megaZINE · edited by Sam &amp; Matt</span>
+  <span>Satire. Every reader, price, coin and boat here is made up.</span>
+</footer>
+
+<style>
+dialog{width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:2px solid var(--toner);background:var(--sheet);color:var(--toner);box-shadow:9px 9px 0 var(--red)}
+dialog::backdrop{background:rgb(16 18 23/.55)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--toner);font:400 1.1rem/1.1 var(--display);position:sticky;top:0;background:var(--sheet);z-index:2}
+.pane{padding:16px;display:flex;flex-direction:column;gap:14px}
+.pane svg{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--paper)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.read{font:700 1rem/1.4 var(--type)}.small{font:400 .85rem/1.4 var(--type);color:var(--muted)}
+.big{font:400 clamp(1.4rem,5vw,2rem)/1.1 var(--display);text-wrap:balance}
+input[type=text]{font:16px var(--body);padding:10px 12px;border:1.5px solid var(--toner);background:var(--paper);color:var(--toner);min-height:44px;flex:1 1 200px}
+.meter{height:22px;border:1.5px solid var(--toner);background:var(--paper)}.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.q .btn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.vid{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:460px){.vid{grid-template-columns:1fr}}
+</style>
+<dialog id="play" aria-labelledby="pl-title">
+  <div class="bar"><span id="pl-title"></span><button type="button" class="btn" id="pl-x">Close</button></div>
+
+  <div class="pane" data-p="flags">
+    <svg id="truck" viewBox="0 0 600 300" role="img" aria-label="A pickup truck with a growing stack of flags in its bed"></svg>
+    <div class="row"><button class="btn primary" id="fl-add" type="button">Add flag</button><button class="btn" id="fl-reset" type="button">Start over</button></div>
+    <p class="read" id="fl-read" aria-live="polite">0 flags · top speed 70 mph · status: vehicle</p>
+  </div>
+
+  <div class="pane" data-p="griev">
+    <p class="big" id="gr-text" aria-live="polite">Press the button. Something somewhere has changed, and nobody asked you.</p>
+    <div class="row"><span class="small">Outrage</span></div>
+    <div class="meter"><i id="gr-m"></i></div>
+    <div class="row"><button class="btn primary" id="gr-go" type="button">Get a fresh grievance</button><span class="small" id="gr-n">0 served today</span></div>
+  </div>
+
+  <div class="pane" data-p="hat">
+    <svg id="hatsvg" viewBox="0 0 600 320" role="img" aria-label="A red trucker cap with your words printed on it"></svg>
+    <div class="row"><label class="small" for="hat-in">Your slogan</label><input type="text" id="hat-in" maxlength="28" value="Make lunch great"></div>
+    <p class="read">$59.99 · ships in 6–8 decades · one size fits most grudges</p>
+  </div>
+
+  <div class="pane" data-p="coin">
+    <svg viewBox="0 0 600 260" role="img" aria-label="A gold coin showing a smaller coin, which shows a smaller coin">
+      <g id="coinart"></g>
+    </svg>
+    <p class="big" id="co-price" aria-live="polite">$99.00</p>
+    <p class="small" id="co-note">Price set by a proprietary algorithm (time). Limited to 1,000,000 per customer.</p>
+    <div class="row"><button class="btn primary" id="co-buy" type="button">Buy now</button><span class="small" id="co-stock">Only 3 left!</span></div>
+  </div>
+
+  <div class="pane" data-p="research">
+    <form class="row" id="rs-form"><input type="text" id="rs-in" placeholder="What do you want to know?" value="why my printer won't print"><button class="btn primary" type="submit">Research</button></form>
+    <div id="rs-out" aria-live="polite"></div>
+  </div>
+
+  <div class="pane" data-p="meter">
+    <p class="small">Answer honestly. Or don't. Both count.</p>
+    <div id="pm-qs"></div>
+    <div class="meter"><i id="pm-m"></i></div>
+    <p class="big" id="pm-out" aria-live="polite">Persecution level: suspiciously calm</p>
+  </div>
+
+  <div class="pane" data-p="boats">
+    <svg id="lake" viewBox="0 0 600 280" role="img" aria-label="A lake that fills with boats and their wakes"></svg>
+    <div class="row"><button class="btn primary" id="bt-add" type="button">Launch a boat (horn)</button><button class="btn" id="bt-reset" type="button">Calm waters</button></div>
+    <p class="read" id="bt-read" aria-live="polite">0 boats · dock status: dry</p>
+  </div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="sealtpl">
+      <circle r="41" fill="url(#seal-gold)"/><circle r="41" fill="none" stroke="var(--gold-lo)" stroke-width="2" stroke-dasharray="2 3"/>
+      <circle r="27" fill="none" stroke="var(--gold-lo)" stroke-width="1"/>
+      <text font-size="8.5" letter-spacing="1"><textPath href="#seal-top" startOffset="50%" text-anchor="middle">PROUDLY MADE IN</textPath></text>
+      <text font-size="6.2" letter-spacing=".5"><textPath href="#seal-bot" startOffset="50%" text-anchor="middle">*ASSEMBLED ABROAD</textPath></text>
+      <text class="name" y="7" font-size="17" text-anchor="middle">USA</text>
+    </g>
+  </defs>
+</svg>
+
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+
+/* Flag "QR": seeded grid of red and blue cells with star-shaped finder squares */
+{
+  let s = 1776; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const n = 21; let cells = "";
+  const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#18181B"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#F8F8F5"/><polygon fill="#C8102E" transform="translate(${x+3.5} ${y+3.5}) scale(.26)" points="0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,8.1 0,5 -5.9,8.1 -4.7,1.5 -9.5,-3.1 -2.9,-4"/>`;
+  const inF = (x, y) => (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    if (inF(x, y) || r() < .5) continue;
+    cells += `<rect x="${x}" y="${y}" width="1" height="1" fill="${r() < .5 ? "#C8102E" : "#1F3F99"}"/>`;
+  }
+  $("flagqr").innerHTML = `<svg viewBox="0 0 21 21" shape-rendering="crispEdges">${cells}${finder(0,0)}${finder(14,0)}${finder(0,14)}</svg>`;
+}
+
+/* Logo jitter, like a sheet slipping in the copier */
+{
+  const L = $("logo"), jit = () => { L.classList.remove("jit"); void L.offsetWidth; L.classList.add("jit"); };
+  setInterval(jit, 5200);
+  L.querySelector(".ink").addEventListener("click", jit);
+}
+
+/* Card art: small drawings in toner and red */
+const ART = {
+  flags: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><rect class="t" x="40" y="70" width="200" height="22" rx="5"/><path class="t" d="M180 70h40l20 0 0-20-34 0z"/><circle class="t" cx="80" cy="96" r="13"/><circle class="t" cx="210" cy="96" r="13"/><circle class="p" cx="80" cy="96" r="5"/><circle class="p" cx="210" cy="96" r="5"/>${[60,85,110,135,160].map((x,i)=>`<rect class="t" x="${x}" y="${18-i*2}" width="2.5" height="${54+i*2}"/><rect class="${i%2?"b":"r"}" x="${x+2.5}" y="${18-i*2}" width="24" height="14"/>`).join("")}</svg>`,
+  griev: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><path class="t" d="M70 45l90-25v80l-90-25z"/><rect class="r" x="40" y="45" width="32" height="30"/><path class="s" d="M178 40q16 20 0 40M196 30q26 30 0 60M214 20q36 40 0 80"/></svg>`,
+  hat: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><path class="r" d="M80 84q0-62 70-62t70 62z"/><path class="t" d="M200 80q60 2 74 16-40 6-80-6z"/><rect class="t" x="80" y="80" width="140" height="8"/><text x="150" y="66" text-anchor="middle" font-family="Bowlby One SC,Impact" font-size="15" fill="#fff">HAT</text></svg>`,
+  coin: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true">${[46,30,18,10,5].map((r,i)=>`<circle cx="150" cy="60" r="${r}" fill="none" stroke="var(--${i%2?"red":"toner"})" stroke-width="${i?3:5}"/>`).join("")}<text x="210" y="40" font-family="Courier Prime,monospace" font-weight="700" font-size="16" class="r">$↑</text></svg>`,
+  research: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><rect class="t" x="60" y="18" width="180" height="84" rx="8"/><path class="r" d="M138 44l28 16-28 16z"/><rect class="r" x="60" y="96" width="140" height="6"/><text x="150" y="116" text-anchor="middle" font-family="Courier Prime,monospace" font-size="10" class="t">47:12 · recorded in a parked car</text></svg>`,
+  meter: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><path class="s" d="M70 100a80 80 0 0 1 160 0"/><path d="M70 100a80 80 0 0 1 40-69" stroke="var(--blue)" stroke-width="10" fill="none"/><path d="M190 31a80 80 0 0 1 40 69" stroke="var(--red)" stroke-width="10" fill="none"/><path class="t" d="M147 100l4-80 4 80z" transform="rotate(48 151 100)"/><circle class="t" cx="151" cy="100" r="8"/></svg>`,
+  boats: `<svg class="art" viewBox="0 0 300 120" aria-hidden="true"><rect class="b" x="0" y="80" width="300" height="40" opacity=".25"/>${[40,120,200].map((x,i)=>`<path class="t" d="M${x} 80h64l-10 14h-48z"/><rect class="t" x="${x+30}" y="${46-i*4}" width="2.5" height="${34+i*4}"/><rect class="${i%2?"b":"r"}" x="${x+32.5}" y="${46-i*4}" width="20" height="12"/>`).join("")}<path class="s" d="M10 104q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/></svg>`
+};
+
+const WORKS = [
+  { id: "flags", kind: "Toy", price: "Free (flags $40 ea.)", title: "Flag Stacker", blurb: "A pickup truck and a bottomless bed of flags. Each flag makes the truck more patriotic and slightly slower. At some point it stops being a vehicle and becomes a parade.", go: "Stack flags" },
+  { id: "griev", kind: "Tool", price: "Unlimited", title: "Grievance Generator", blurb: "Feeling fine? Fix that. One press serves a fresh, locally sourced grievance with an outrage reading, so you know exactly how upset to be. It never runs out.", go: "Get upset" },
+  { id: "hat", kind: "Merch", price: "$59.99", title: "Hat Maker", blurb: "Type anything. It comes out in white block capitals on a red trucker cap, with AGAIN added on the end, because whatever it was, it was better before.", go: "Make a hat" },
+  { id: "coin", kind: "Merch", price: "$99 and climbing", title: "The Coin Commemorating the Coin", blurb: "A limited-edition gold coin commemorating the release of a limited-edition gold coin, which shows a smaller coin. The price goes up while you look at it. That is how you know it's an investment.", go: "Invest" },
+  { id: "research", kind: "Tool", price: "Free", title: "Do Your Own Research", blurb: "A search engine for independent thinkers. Ask it anything and it finds the one source you need: a 47-minute video recorded in a parked car. Research complete.", go: "Research" },
+  { id: "meter", kind: "Quiz", price: "Free", title: "Persecution Meter", blurb: "Six questions to measure how under siege you are today. A store said Happy Holidays? Your phone updated itself overnight? Find out where you land.", go: "Measure" },
+  { id: "boats", kind: "Sound", price: "Free (fuel extra)", title: "Boat Parade", blurb: "Launch boats onto a quiet lake, each with a flag and an air horn. The horns stack into a chord. The wakes stack into a flood. The dock does not survive.", go: "Launch" }
+];
+
+const tilts = [-1.2, .9, -.6, 1.3, -1, .5, -1.4];
+$("board").innerHTML = WORKS.map((w, i) => `
+  <article class="clip" style="--tilt:${tilts[i]}deg;--tape:${i % 2 ? 4 : -3}deg">
+    <svg class="seal" style="--sr:${8 + (i * 7) % 14}deg" viewBox="-43 -43 86 86" aria-label="Gold seal: Proudly made in USA, assembled abroad"><use href="#sealtpl"/></svg>
+    <div class="meta"><span class="kind">${w.kind}</span><span class="price">${w.price}</span></div>
+    <h3>${w.title}</h3>
+    ${ART[w.id]}
+    <p>${w.blurb}</p>
+    <div class="go"><button class="btn primary" type="button" data-open="${w.id}">${w.go} →</button></div>
+  </article>`).join("");
+
+/* Dialog */
+const D = $("play");
+const open = (id) => {
+  const w = WORKS.find((x) => x.id === id);
+  $("pl-title").textContent = w.title;
+  D.querySelectorAll(".pane").forEach((p) => (p.hidden = p.dataset.p !== id));
+  D.showModal();
+  if (id === "coin") coinStart();
+};
+$("board").addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) open(b.dataset.open); });
+$("pl-x").addEventListener("click", () => D.close());
+D.addEventListener("click", (e) => { if (e.target === D) D.close(); });
+D.addEventListener("close", () => clearInterval(coinT));
+
+/* Flag Stacker */
+let flags = 0;
+const drawTruck = () => {
+  let f = "";
+  for (let i = 0; i < flags; i++) {
+    const col = i % 4, row = Math.floor(i / 4), x = 150 + col * 52, top = 150 - row * 34 - (col % 2) * 8;
+    f += `<rect class="t" x="${x}" y="${top}" width="3" height="${170 - top}"/><rect class="${i % 3 === 0 ? "b" : "r"}" x="${x + 3}" y="${top}" width="42" height="24"/><rect class="p" x="${x + 3}" y="${top + 8}" width="42" height="3"/><rect class="p" x="${x + 3}" y="${top + 16}" width="42" height="3"/>`;
+  }
+  const sag = Math.min(flags, 24) * .7;
+  $("truck").innerHTML = `<style>.t{fill:var(--toner)}.r{fill:var(--red)}.b{fill:var(--blue)}.p{fill:var(--sheet)}</style>
+    <rect x="0" y="262" width="600" height="38" fill="var(--rule)"/>
+    ${f}
+    <g transform="translate(0 ${sag})"><rect class="t" x="120" y="170" width="380" height="62" rx="8"/><path class="t" d="M380 170v-60h70l50 60z"/><path class="p" d="M396 124h48l34 42h-82z"/><rect class="r" x="120" y="196" width="380" height="8"/></g>
+    <circle class="t" cx="200" cy="240" r="28"/><circle class="t" cx="430" cy="240" r="28"/><circle class="p" cx="200" cy="240" r="11"/><circle class="p" cx="430" cy="240" r="11"/>`;
+  const sp = Math.max(0, 70 - flags * 3);
+  const st = flags === 0 ? "vehicle" : sp > 40 ? "vehicle (proud)" : sp > 15 ? "slow-moving statement" : sp > 0 ? "rolling monument" : "parade, permanently";
+  $("fl-read").textContent = `${flags} flag${flags === 1 ? "" : "s"} · top speed ${sp} mph · status: ${st}`;
+};
+$("fl-add").addEventListener("click", () => { if (flags < 32) flags++; drawTruck(); });
+$("fl-reset").addEventListener("click", () => { flags = 0; drawTruck(); });
+drawTruck();
+
+/* Grievance Generator */
+const who = ["They", "The coffee shop", "Somebody at the DMV", "My phone", "The cereal company", "The weather app", "A guy on TV", "The new neighbors", "The self-checkout", "The thermostat at work"];
+const what = ["changed the font", "made the portions smaller but the price bigger", "said \"happy holidays\" at me", "moved the milk to the back of the store", "added a QR code to the menu", "renamed something I had already learned the name of", "updated without asking", "used a word I didn't recognize, on purpose", "put the light switch at a different height", "asked me to rate my experience"];
+const tail = ["and nobody voted on it.", "and I have screenshots.", "and they think we didn't notice.", "which is exactly what they'd want.", "and this is how it starts.", "and my uncle saw it too.", "during a holiday week, of all weeks."];
+let served = 0;
+$("gr-go").addEventListener("click", () => {
+  served++;
+  $("gr-text").textContent = `${rnd(who)} ${rnd(what)}, ${rnd(tail)}`;
+  $("gr-m").style.width = (55 + Math.random() * 45).toFixed(0) + "%";
+  $("gr-n").textContent = `${served} served today`;
+});
+
+/* Hat Maker */
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const drawHat = () => {
+  let t = ($("hat-in").value || "Hat").trim().toUpperCase();
+  if (!/AGAIN$/.test(t)) t += " AGAIN";
+  const words = t.split(/\s+/), lines = [""];
+  for (const w of words) { const L = lines[lines.length - 1]; if ((L + " " + w).trim().length > 14 && L) lines.push(w); else lines[lines.length - 1] = (L + " " + w).trim(); }
+  const fs = lines.length > 2 ? 26 : 32;
+  const y0 = 150 - (lines.length - 1) * fs * .55;
+  $("hatsvg").innerHTML = `<ellipse cx="300" cy="292" rx="230" ry="14" fill="var(--rule)"/>
+    <path d="M120 250q-4-190 180-196q184 6 180 196z" fill="#C8102E"/>
+    <path d="M300 54q-10 100 0 196" stroke="#9E0B23" stroke-width="3" fill="none"/>
+    <path d="M440 236q120 6 150 40q-90 14-180-6z" fill="#9E0B23"/>
+    <rect x="118" y="240" width="364" height="16" rx="6" fill="#8A0A1E"/>
+    <circle cx="300" cy="58" r="9" fill="#8A0A1E"/>
+    ${lines.map((l, i) => `<text x="300" y="${y0 + i * fs * 1.1}" text-anchor="middle" font-family="Bowlby One SC,Impact,sans-serif" font-size="${fs}" fill="#fff">${esc(l)}</text>`).join("")}`;
+};
+$("hat-in").addEventListener("input", drawHat);
+drawHat();
+
+/* Coin */
+let price = 99, coinT = 0, bought = 0;
+const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+$("coinart").innerHTML = [92, 70, 52, 38, 27, 19, 13, 9, 6].map((r, i) => `<circle cx="300" cy="130" r="${r}" fill="${i % 2 ? "#B8862A" : "#E2B64A"}" stroke="#7A5512" stroke-width="2"/>`).join("") +
+  `<text x="300" y="250" text-anchor="middle" font-family="Courier Prime,monospace" font-weight="700" font-size="14" fill="var(--muted)">LIMITED EDITION · ACTUAL SIZE MAY VARY</text>`;
+const coinStart = () => {
+  clearInterval(coinT);
+  coinT = setInterval(() => { price *= 1.013; $("co-price").textContent = fmt(price); }, 400);
+};
+$("co-buy").addEventListener("click", () => {
+  bought++; price *= 1.4; $("co-price").textContent = fmt(price);
+  $("co-stock").textContent = bought % 2 ? "Sold out! (Restocked.)" : "Only 3 left!";
+  $("co-note").textContent = `You now own ${bought} coin${bought > 1 ? "s" : ""}, held for you in a secure vault you cannot visit. Demand is surging (it's you).`;
+});
+
+/* Do Your Own Research */
+$("rs-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = $("rs-in").value.trim() || "everything";
+  const views = (1 + Math.random() * 8).toFixed(1);
+  const out = $("rs-out"); out.textContent = "";
+  const box = document.createElement("div"); box.className = "vid";
+  box.innerHTML = `<svg viewBox="0 0 140 80" aria-hidden="true"><rect width="140" height="80" fill="var(--toner)"/><path d="M60 26l26 14-26 14z" fill="var(--red)"/><text x="134" y="74" text-anchor="end" font-family="Courier Prime,monospace" font-size="10" fill="#fff">47:12</text></svg>`;
+  const txt = document.createElement("div");
+  const h = document.createElement("p"); h.className = "read"; h.textContent = `THEY don't want you to know ${q.toUpperCase()} (watch before it's deleted)`;
+  const m = document.createElement("p"); m.className = "small"; m.textContent = `${views}M views · uploaded 6 years ago · still not deleted · recorded in a parked car`;
+  txt.append(h, m); box.append(txt);
+  const done = document.createElement("p"); done.className = "big"; done.textContent = "1 result found. Research complete.";
+  const note = document.createElement("p"); note.className = "small"; note.textContent = "Peer review: 4,812 comments saying \"wake up\".";
+  out.append(done, box, note);
+});
+
+/* Persecution Meter */
+const QS = ["A store said \"Happy Holidays\" to you", "Your phone updated itself overnight", "A commercial wasn't about you", "The cashier asked if you wanted to round up", "Someone younger used a word you've never heard", "The menu now has an oat milk section"];
+const ans = QS.map(() => null);
+const LV = ["suspiciously calm", "mildly put upon", "under siege", "historically oppressed (today)", "writing a strongly worded post", "the most persecuted person in the cul-de-sac", "starting a podcast"];
+$("pm-qs").innerHTML = QS.map((q, i) => `<div class="q"><span>${q}</span><span class="row"><button class="btn" type="button" data-q="${i}" data-a="1" aria-pressed="false">Yes</button><button class="btn" type="button" data-q="${i}" data-a="0" aria-pressed="false">No</button></span></div>`).join("");
+$("pm-qs").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-q]"); if (!b) return;
+  const i = +b.dataset.q; ans[i] = +b.dataset.a;
+  b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  const answered = ans.filter((a) => a !== null).length;
+  const score = ans.reduce((s, a) => s + (a === null ? 0 : a ? 1 : .6), 0);
+  const lvl = Math.min(6, Math.round(score));
+  $("pm-m").style.width = Math.min(100, score / 6 * 100) + "%";
+  $("pm-out").textContent = "Persecution level: " + LV[lvl] + (answered && ans.every((a) => a === 0) ? " (answering no is what they'd want)" : "");
+});
+
+/* Boat Parade */
+let boats = [], AC = null;
+const horn = (k) => {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const f = [110, 138.6, 164.8, 220, 277.2, 329.6][k % 6], t = AC.currentTime;
+    const o = AC.createOscillator(), g = AC.createGain(), lp = AC.createBiquadFilter();
+    o.type = "sawtooth"; o.frequency.value = f; lp.type = "lowpass"; lp.frequency.value = 1400;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .04); g.gain.setValueAtTime(.12, t + .7); g.gain.exponentialRampToValueAtTime(.0001, t + 1.1);
+    o.connect(lp).connect(g).connect(AC.destination); o.start(t); o.stop(t + 1.2);
+  } catch (e) {}
+};
+const drawLake = () => {
+  const n = boats.length, water = Math.max(110, 190 - n * 7);
+  const b = boats.map((p, i) => `<g transform="translate(${p.x} ${water + 14 + p.y})"><path d="M0 0h70l-12 16h-46z" fill="var(--toner)"/><rect x="30" y="-36" width="3" height="36" fill="var(--toner)"/><rect x="33" y="-36" width="24" height="14" fill="var(--${i % 2 ? "blue" : "red"})"/><path d="M-30 18q15-8 30 0" stroke="var(--sheet)" stroke-width="2.5" fill="none"/></g>`).join("");
+  const sunk = n >= 12;
+  $("lake").innerHTML = `<rect width="600" height="280" fill="var(--paper)"/>
+    <g transform="translate(20 ${sunk ? 40 : 0}) rotate(${sunk ? 14 : 0} 70 160)"><rect x="0" y="150" width="150" height="12" fill="#8B5A2B"/>${[10, 60, 110].map((x) => `<rect x="${x}" y="150" width="8" height="60" fill="#6B4420"/>`).join("")}</g>
+    <rect y="${water}" width="600" height="${280 - water}" fill="var(--blue)" opacity=".28"/>
+    <path d="M0 ${water}${Array.from({ length: 21 }, (_, i) => `q15 ${i % 2 ? 6 : -6} 30 0`).join("")}" stroke="var(--blue)" stroke-width="3" fill="none"/>
+    ${b}`;
+  const st = n === 0 ? "dry" : n < 4 ? "splashed" : n < 8 ? "damp" : n < 12 ? "underwater" : "gone (it was a good dock)";
+  $("bt-read").textContent = `${n} boat${n === 1 ? "" : "s"} · dock status: ${st}`;
+};
+$("bt-add").addEventListener("click", () => {
+  if (boats.length < 18) boats.push({ x: 170 + Math.random() * 360, y: Math.random() * 60 });
+  horn(boats.length); drawLake();
+});
+$("bt-reset").addEventListener("click", () => { boats = []; drawLake(); });
+drawLake();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
