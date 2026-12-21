@@ -238,10 +238,10 @@ dialog.wide{width:min(920px,calc(100% - 24px))}
       </div>
       <input type="text" id="fo-q" placeholder="Search the truth" aria-label="Search threads">
     </div>
+    <p class="small">Political satire. Real politicians, fictional posts. No elected official has answered our questions about the geese.</p>
     <p class="small" id="fo-count"></p>
     <ul class="threads" id="fo-list"></ul>
-    <div class="row"><button class="btn primary" type="button" id="fo-more">Load 60 more threads (they can't stop us)</button></div>
-    <p class="small">Every user, politician and theory here is made up by a random number generator. So are the real ones, probably.</p>
+    <div class="row"><button class="btn primary" type="button" id="fo-more">Show another 60 threads</button></div>
   </div>
 
   <div class="pane" data-p="gild">
@@ -325,7 +325,7 @@ const WORKS = [
   { id: "research", kind: "Tool", price: "Free", title: "Do Your Own Research", blurb: "A search engine for independent thinkers. Ask it anything and it finds the one source you need: a 47-minute video recorded in a parked car. Research complete.", go: "Research" },
   { id: "meter", kind: "Quiz", price: "Free", title: "Persecution Meter", blurb: "Six questions to measure how under siege you are today. A store said Happy Holidays? Your phone updated itself overnight? Find out where you land.", go: "Measure" },
   { id: "boats", kind: "Sound", price: "Free (fuel extra)", title: "Boat Parade", blurb: "Launch boats onto a quiet lake, each with a flag and an air horn. The horns stack into a chord. The wakes stack into a flood. The dock does not survive.", go: "Launch" },
-  { id: "forum", kind: "Forum", price: "Free (your peace)", title: "The Patriot Board", blurb: "A message board with hundreds of threads, all written by a random number generator that has done its own research. Wind turbines, Big Thermostat, the birds, the metric system. Every post is angrier than the last, and nobody has slept since 2019.", go: "Enter the board" },
+  { id: "forum", kind: "Forum", price: "Free (your peace)", title: "The Patriot Board", blurb: "Hundreds of computer-generated grievances and a few filed by hand. Did Trump win the HOA election? Why is AOC on the thermostat? Every post is angrier than the last, and nobody has slept since 2019.", go: "Enter the board" },
   { id: "gild", kind: "Extension", price: "Free (no gold)", title: "Gild-er", blurb: "A browser extension for Chrome and Safari that gilds every website you visit. Your bank, your email, your recipes: 24 karats, every pixel. Three settings, from Gold-plated up to Gaudy, which adds sheen and sparkles.", go: "Gild something" }
 ];
 
@@ -493,41 +493,60 @@ drawLake();
   let seed = 1787; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const P = (a) => a[Math.floor(R() * a.length)];
   const S = ["wind turbines", "daylight saving time", "the birds", "oat milk", "5G towers", "the metric system", "my HOA", "electric cars", "the self-checkout", "fluoride", "the new cereal box font", "QR codes on menus", "the moon", "the cloud (the computer one)", "geese", "roundabouts", "my smart fridge", "the weather app", "salad", "the post office", "bike lanes", "the Fed", "Big Thermostat", "public radio", "kombucha", "the little stickers on fruit", "low-flow showerheads", "LED bulbs", "the clocks at the mall", "decaf", "the shrinking candy bar", "tiny houses", "the new emoji update", "lane-keep assist", "the airport water bottle rule", "public libraries", "pickleball", "crosswalk buttons", "the ozone layer", "almond milk"];
-  const V = ["is controlled by", "is a front for", "was invented by", "is spying on us for", "is secretly funded by", "reports directly to", "was replaced in 2014 by a copy made by", "takes orders from", "is being used as a test run by"];
-  const X = ["the Globalist Book Club", "Big Kale", "Senator Bernard Kale (D)", "Mayor Lisa Quinoa (D)", "Congresswoman Wendy Oatley (D)", "Governor Tad Prius (D)", "the Deep State bowling league", "Canadian geese", "the Metric Cartel", "the Lizard Caucus", "a secret council of librarians", "the people who invented the roundabout", "Big Thermostat", "the Woke Yogurt Lobby", "the Trilateral Commission of Substitute Teachers", "the Department of Leap Years", "Ambassador Gary Soy (D)", "a Zoom call that never ended", "the Illuminati's PTA", "Big Recycling"];
-  const T = [
-    (s, v, x) => `PROOF: ${s} ${v} ${x}`, (s) => `Nobody is talking about ${s}`, (s) => `Just asking questions about ${s}`,
-    (s) => `${s}?? Coincidence?? I think NOT`, (s, v, x) => `My cousin works at the mall and says ${s} ${v} ${x}`,
-    (s) => `Day ${Math.floor(R() * 900) + 2} of being silenced about ${s}`, (s) => `BOMBSHELL about ${s} (do NOT delete)`,
-    (s) => `Who benefits from ${s}? Follow the money`, (s, v, x) => `Connected the dots: ${x} + ${s} = ???`,
-    (s) => `Anyone else's wife notice something off about ${s}`, (s) => `I will not comply with ${s}`,
-    (s) => `They don't want you to know this about ${s}`, (s) => `Laminated my research on ${s}. AMA`,
-    (s) => `Is it just me or did ${s} get worse since Tuesday`, (s) => `URGENT: ${s} (phone at 3%)`,
-    (s, v, x) => `Leaked memo shows ${x} planned ${s} in 1998`, (s) => `Boycotting ${s} (again) (still)`
+  // Each feature has an opening post, a witness and a follow-up from the OP.
+  const features = [
+    ["Admin1776", "Trump won our HOA election. Stop asking if he lives here.",
+      "I watched them count. Trump had 31 votes. Then at 8:04 they unfolded the other half of the paper and suddenly Linda has 32. Where was the bottom half of that paper at 8:03?",
+      "LindaUnit4", "Under the top half, Ron.", "Interesting that you knew which Ron."],
+    ["ColdWarDad", "AOC has taken control of my thermostat",
+      "Set it to 72. Left the room. Came back and it said 68 ECO. Four degrees of my heat redistributed to a family I will never meet.",
+      "LindaUnit4", "Ron you are standing there with the fridge open taking pictures of the butter again.", "The butter is a separate thread."],
+    ["BorderCollie", "Would Stephen Miller count the garage as a port of entry?",
+      "Chipmunk got in on an Ohio plate. Born here according to my daughter, who is nine and already a constitutional scholar when it suits her.",
+      "LittleLeagueDad", "Is this the same chipmunk you drove six miles to release?", "That was my first question. He declined the sunflower seed test."],
+    ["HollerAtMe", "JD Vance and I are both from the forgotten parts of America",
+      "Specifically the part of the subdivision past the model home where they quit putting in sidewalks. I have a book about it if anyone knows how to get the blue line out from under everything.",
+      "LindaUnit4", "Right click and select Ignore All.", "That’s the title."],
+    ["FiscalHawk", "Bernie Sanders wants my second riding mower",
+      "I know how this ends. Everybody on the block gets to use it. One guy who knows what he’s doing maintains it. We split gas. Hang on.",
+      "LindaUnit4", "Thursday is still open.", "Put me down for Thursday. Do not use the word collective on the calendar."],
+    ["DueDiligence", "Nancy Pelosi knew I was going to buy a kayak",
+      "Typed K into the search box. KAYAK. First result. Tell me how a woman in San Francisco knows what I want before I’ve even told my wife.",
+      "KayakWidow", "You told me. I said no.", "I am asking who else was on that call."],
+    ["GrillOriginalist", "Gavin Newsom is going to make us grill on electric",
+      "I will stand in my driveway and eat raw beef before I let Sacramento tell me how to cook. Does anyone have an extension cord I can borrow for the pellet smoker.",
+      "LindaUnit4", "You still have mine.", "I need a second one to get past the sprinkler."],
+    ["NoMailIn", "Hillary Clinton’s emails are in my drafts folder",
+      "There are 47 emails addressed to Hillary Clinton in there. All from me. I distinctly remember hitting send. For eight years I have been mad at this woman for ignoring me.",
+      "TechSupportSon", "Dad the little airplane.", "Oh god they all went."],
+    ["FreedomRon", "Kamala Harris laughed exactly when I stalled the boat",
+      "Wife says it was a video on her phone. Fine. How did the algorithm know I was going to flood it?",
+      "KayakWidow", "Ron I have seen you launch that boat. I could write that algorithm.", "Please take down the part where I ask the ducks to move."],
+    ["FiscalHawk", "Trump tariffs finally hitting China where it hurts",
+      "Raised the price of the flags in my Etsy store by twelve dollars. So far the only person to complain is my mother. She says she’s on a fixed income. So is China probably.",
+      "EagleNana", "I ordered six for the funeral. Answer your phone.", "Mom please use the contact seller button."]
   ];
-  const BODY = [
-    (s, v, x) => `I've been saying this for YEARS. ${s} ${v} ${x}. Look at it. LOOK AT IT.`,
-    (s) => `So I was at the hardware store and the guy wouldn't make eye contact when I asked about ${s}. Draw your own conclusions.`,
-    (s, v, x) => `Did my own research (two videos, one podcast, a dream) and it all points to ${x}. ${s} is just the beginning.`,
-    (s) => `I am SO ANGRY about ${s} that I repainted my mailbox. Twice. Red, then also red.`,
-    (s) => `Moved the router to the garage. Put foil on ${s}. Wife is concerned. That's how I know it's working.`,
-    (s, v, x) => `Haven't slept since 2019 because of ${s}. ${x} is counting on you being tired. I am not tired. I am VERY tired.`,
-    (s) => `Called my representative about ${s}. Got the voicemail. Voicemail is how they get you.`,
-    (s, v, x) => `They used to just give you ${s}. Now you need an APP. Who made the app? ${x}. Every time.`,
-    (s) => `Things were better before ${s}. I don't remember exactly when "before" was. But it was better.`,
-    (s, v, x) => `Printed this whole thread and mailed it to ${x}. If I go quiet, it's because of ${s}.`,
-    (s) => `Took a picture of ${s} and zoomed in until it was just squares. What are they hiding in the squares.`
+  // Keep each political premise together as the subject changes.
+  const angles = [
+    s => ["Trump needs to put his name on " + s, "I’ve spent six months trying to get " + s + " banned. Now I see a business opportunity. I own the domain. I own the domain with a Z. I need eleven thousand dollars by Friday.", "Did you buy the one without a typo this time?"],
+    s => ["Stephen Miller, please review the paperwork on " + s, "Asked the county for proof that " + s + " came here legally. They sent me a job application for the vacancy in records. This is the closest I have ever gotten.", "Take the job. We need a man inside."],
+    s => ["Does JD Vance remember " + s + " the way we had it growing up?", "We were so poor we had to share. Now my brother says we never had " + s + " at all. He went to college for a semester and came back with a different childhood.", "Your brother has the photo albums. Proceed carefully."],
+    s => ["AOC + " + s + " = Green New Deal. I did the math.", "I put the cost of " + s + " into Excel and dragged the little corner down to the year 2090. Folks we are going to need a wider printer.", "Switch to landscape. They hide it under File."],
+    s => ["Bernie Sanders would make " + s + " free. Guess who pays.", "Me. I circled every deduction on my pay stub that could be funding " + s + ". Payroll says the biggest one is a loan I took out against my own retirement. So they’re taking it from me TWICE.", "Have you confronted the borrower?"],
+    s => ["Gavin Newsom can keep " + s + " in California", "I set my VPN to Los Angeles for ten minutes and immediately got an ad about " + s + ". Switched back to Ohio. It followed me home.", "Clear your cookies at the state line."],
+    s => ["Is Nancy Pelosi already long on " + s + "?", "Trying to get in ahead of Pelosi for once. My broker says there is no ticker symbol for " + s + ". I heard him mute himself to tell the other brokers.", "That was the first time he’s ever called me back during dinner."],
+    s => ["Hillary Clinton, explain the missing minutes on " + s, "I spoke for 38 minutes about " + s + " at the council meeting. The official minutes say ‘Public comment followed.’ Three words. I paid for parking.", "I was there. You also paid for parking during public comment."],
+    s => ["Obama still owes me an apology for " + s, "Found a Facebook memory from 2012 where I said Obama had ten days to explain " + s + ". Today I am extending that deadline for the final time.", "I’ve updated the countdown on the church website."],
+    s => ["Chuck Schumer is suspiciously quiet about " + s, "I set a Google alert for Schumer and " + s + ". The only result is this thread. That means for the time being I am the nation’s leading authority.", "Second result is now me congratulating you."]
   ];
   const RE = [
-    () => "Wake up people!!!", () => "Did my own research. 100% true.", () => "This is exactly what they'd WANT you to think.",
-    () => "My uncle saw this too.", () => "Mods are deleting this. Screenshot everything.", () => "Source?",
-    () => "The source is I KNOW.", () => "Bought another flag to cope.", () => "Saving this before it's gone.",
-    () => "This is why I keep my gold in the truck.", (s) => `First they came for ${s}. I said nothing. Then I said a lot.`,
-    (s) => `Cancelled my subscription to ${s}. I never had one. Cancelled it harder.`, () => "Not reading all that but I agree and I'm furious.",
-    () => "Sent this to my whole family. Thanksgiving is cancelled again.", (s) => `${s} took my job. I was retired but still.`,
-    () => "Based.", () => "BASED.", () => "Ok but have you considered it's worse than that", (s, x) => `Follow the money. The money leads to ${x}.`,
-    () => "Just here to say I'm angry. Carry on.", () => "Typing this from the bunker. Wi-Fi is great down here actually.",
-    () => "My doctor says I need to lower my blood pressure. My doctor works for them.", () => "Can confirm. Source: I'm scared."
+    "Source?", "I was skeptical until I saw how many people were skeptical.",
+    "Can somebody put this on a picture of a wolf so I can share it?",
+    "Following. How do I stop following.", "My printer is out of cyan so I can’t print the black and white evidence.",
+    "I agree with the headline. Please don’t make me read the rest.",
+    "Sent this to my kids. Three dots for a minute and then nothing.",
+    "Linda please check your messages about the folding chairs.",
+    "I was at work when this broke. I’m still at work. Don’t tag me."
   ];
   const UA = ["Eagle", "Truth", "Freedom", "Patriot", "Liberty", "Bald", "Grill", "Truck", "Bunker", "Flag", "Diesel", "Thunder", "Musket", "Rebel", "Bacon", "Hawk"];
   const UB = ["Dad", "Seeker", "Frank", "Mom", "Warrior", "Uncle", "Guy", "Pilled", "Hammer", "Lady", "Brad", "Nana", "Tom", "Steve", "Sentinel"];
@@ -536,17 +555,26 @@ drawLake();
   const COLS = ["#C8102E", "#1F3F99", "#18181B", "#94671A", "#5B6B2E", "#7A1F3D"];
   const user = () => P(UA) + P(UB) + P(UN);
   const mkThread = (i) => {
-    const s = P(S), v = P(V), x = P(X), name = user();
+    let post;
+    if (i < features.length) {
+      const [name, title, body, witness, reply, comeback] = features[i];
+      post = { name, title, body, witness, reply, comeback };
+    } else {
+      const index = i - features.length;
+      const angle = index % angles.length;
+      const topic = (Math.floor(index / angles.length) + angle * 7) % S.length;
+      const [title, body, reply] = angles[angle](S[topic]);
+      post = { name: user(), title, body, witness: user(), reply };
+    }
     const replies = Math.floor(R() ** 2 * 1800) + 2, based = Math.floor(R() ** 1.6 * 9000), anger = Math.floor(R() * 100);
-    return { i, s, v, x, name, col: P(COLS), title: P(T)(s, v, x), body: P(BODY)(s, v, x), replies, based, anger, age: i * 7 + Math.floor(R() * 40), seed: Math.floor(R() * 1e9), locked: R() < .08, pinned: i < 2 };
+    return { i, ...post, col: P(COLS), replies, based, anger, age: i * 7 + Math.floor(R() * 40), seed: Math.floor(R() * 1e9), locked: R() < .08, pinned: i < 2 };
   };
   const ago = (m) => m < 60 ? `${m} min ago` : m < 1440 ? `${Math.floor(m / 60)} hours ago` : `${Math.floor(m / 1440)} days ago`;
   const ini = (n) => n.replace(/[^A-Z]/g, "").slice(0, 2) || n.slice(0, 2).toUpperCase();
-  let threads = [], sort = "hot", shown = 120;
+  let threads = [], sort = "hot", shown = features.length + S.length * angles.length;
   const grow = (n) => { while (threads.length < n) threads.push(mkThread(threads.length)); };
-  grow(120);
-  threads[0].title = "READ BEFORE POSTING: Rules (there are no rules, that's the point)"; threads[1].title = "Official thread: what did the birds do this week";
-
+  grow(shown);
+  shown = 120;
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const av = (name, col) => { const a = el("span", "av", ini(name)); a.style.background = col; return a; };
   const openThread = (t, li) => {
@@ -558,21 +586,22 @@ drawLake();
       const b = el("div"); b.append(el("p", "tm", `${name} · ${when}`), el("p", null, text), el("p", "sig", P(SIG))); p.append(b); ul.append(p);
     };
     add(t.name, t.col, t.body, ago(t.age));
-    const n = 6 + Math.floor(R() * 10);
-    for (let k = 0; k < n; k++) {
-      const s2 = R() < .5 ? t.s : P(S);
-      let txt = P(RE)(s2, t.x);
-      if (R() < .35) txt += " " + P(BODY)(P(S), P(V), P(X));
+    add(t.witness, P(COLS), t.reply, ago(Math.max(1, t.age - 1)));
+    if (t.comeback) add(t.name, t.col, t.comeback, ago(Math.max(1, t.age - 2)));
+    const pool = RE.slice();
+    const n = Math.min(t.replies, 3 + Math.floor(R() * 4));
+    for (let k = t.comeback ? 2 : 1; k < n; k++) {
+      const [txt] = pool.splice(Math.floor(R() * pool.length), 1);
       add(user(), P(COLS), txt, ago(Math.max(1, t.age - k * 3)));
     }
     if (t.locked) ul.append(el("li", "mod", "Mod note: thread locked for being too true."));
-    else ul.append(el("li", "mod", `${t.replies - n} more replies hidden by the Deep State. ${t.based.toLocaleString()} patriots said Based.`));
+    else if (t.replies > n) ul.append(el("li", "mod", `${t.replies - n} more replies hidden by the Deep State. ${t.based.toLocaleString()} patriots said Based.`));
     seed = save; li.append(ul);
   };
   const draw = () => {
     const q = $("fo-q").value.trim().toLowerCase();
-    let list = threads.slice(0, shown);
-    if (q) list = list.filter((t) => (t.title + " " + t.body + " " + t.name).toLowerCase().includes(q));
+    let list = threads.slice(0, q ? threads.length : shown);
+    if (q) list = list.filter((t) => (t.title + " " + t.body + " " + t.name + " " + t.reply + " " + (t.comeback || "")).toLowerCase().includes(q));
     const by = { hot: (a, b) => (b.pinned - a.pinned) || (b.based + b.replies * 3) - (a.based + a.replies * 3), new: (a, b) => a.age - b.age, angry: (a, b) => b.anger - a.anger };
     list.sort(by[sort]);
     const ul = $("fo-list"); ul.textContent = "";
@@ -584,14 +613,15 @@ drawLake();
       b.addEventListener("click", () => openThread(t, li));
       li.append(b); ul.append(li);
     }
-    $("fo-count").textContent = `${list.length} of ${threads.length} threads shown${q ? ` matching "${$("fo-q").value.trim()}"` : ""}. The board never ends.`;
+    $("fo-count").textContent = `${list.length} of ${threads.length} threads shown${q ? ` matching "${$("fo-q").value.trim()}"` : ""}. All theories subject to change without evidence.`;
+    $("fo-more").hidden = !!q || shown >= threads.length;
     $("fo-on").textContent = (8000 + Math.floor(Math.random() * 900)).toLocaleString();
   };
   $("fo-sort").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (!b) return; sort = b.dataset.s; $("fo-sort").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); });
   $("fo-q").addEventListener("input", draw);
-  $("fo-more").addEventListener("click", () => { shown += 60; grow(shown); draw(); });
+  $("fo-more").addEventListener("click", () => { shown = Math.min(shown + 60, threads.length); draw(); });
   draw();
-  addEventListener("claude:export", (e) => e.detail?.setRows?.("#fo-list", threads.slice(0, shown).map((t) => ({ Thread: t.title, Poster: t.name, Replies: t.replies, Based: t.based }))));
+  addEventListener("claude:export", (e) => e.detail?.setRows?.("#fo-list", threads.map((t) => ({ Thread: t.title, Poster: t.name, Replies: t.replies, Based: t.based }))));
 }
 
 /* Gild-er demo: the same gilding the extension does, applied to this page */
